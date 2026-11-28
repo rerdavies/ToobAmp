@@ -170,7 +170,7 @@ add_library(ToobAmpArch SHARED
     ${CMAKE_CURRENT_BINARY_DIR}/ToobCompressorInfo.hpp
     ToobCompressor.cpp ToobCompressor.hpp
 
-    OtaCompressor.cpp OtaCompressor.hpp
+    #OtaCompressor.cpp OtaCompressor.hpp
 
     ${CMAKE_CURRENT_BINARY_DIR}/ToobMultiEchoInfo.hpp
     ${CMAKE_CURRENT_BINARY_DIR}/ToobMultiEchoStereoInfo.hpp
@@ -1624,8 +1624,8 @@ install(FILES ${PROJECT_SOURCE_DIR}/MPL-2.0.md DESTINATION /usr/lib/lv2/ToobAmp.
 
 add_executable(toobAmpTest
     test/main.cpp
-    test/ToobCompressorTests.cpp
-    OtaCompressor.cpp OtaCompressor.hpp
+    # test/ToobCompressorTests.cpp
+    # OtaCompressor.cpp OtaCompressor.hpp
 
     Filters/AudioFilter2.cpp Filters/AudioFilter2.h
     Filters/AudioFilter3.cpp Filters/AudioFilter3.h

@@ -27,65 +27,59 @@
 #include "ToobCompressorInfo.hpp"
 #include "DbDezipper.h"
 #include "ControlDezipper.h"
+#include "DcompDSP.hpp"
 
 using namespace lv2c::lv2_plugin;
 using namespace compressor_plugin;
 using namespace toob;
 
-
-
 // help intellisense disambiguate between conflicting declarations.
 #include "InputPort.h"
-namespace compressor_plugin{
+namespace compressor_plugin
+{
     using RangedDbInputPort = toob::RangedDbInputPort;
     using RangedInputPort = toob::RangedInputPort;
 };
 
-#include "OtaCompressor.hpp"
-using namespace ota_compressor;
 class ToobCompressor : public compressor_plugin::ToobCompressorBase
 {
 public:
-	using super = compressor_plugin::ToobCompressorBase;
+    using super = compressor_plugin::ToobCompressorBase;
 
-	static Lv2Plugin *Create(double rate,
-							 const char *bundle_path,
-							 const LV2_Feature *const *features)
-	{
-		return new ToobCompressor(rate, bundle_path, features);
-	}
-	ToobCompressor(double rate,
-				   const char *bundle_path,
-				   const LV2_Feature *const *features);
+    static Lv2Plugin *Create(double rate,
+                             const char *bundle_path,
+                             const LV2_Feature *const *features)
+    {
+        return new ToobCompressor(rate, bundle_path, features);
+    }
+    ToobCompressor(double rate,
+                   const char *bundle_path,
+                   const LV2_Feature *const *features);
 
-	virtual ~ToobCompressor();
+    virtual ~ToobCompressor();
 
-	static constexpr const char *URI = "http://two-play.com/plugins/toob-compressor";
+    static constexpr const char *URI = "http://two-play.com/plugins/toob-compressor";
 
 protected:
+    virtual void Compressor(uint32_t n_samples);
 
-	virtual void Compressor(uint32_t n_samples);
+    virtual void Run(uint32_t n_samples) override;
 
-	virtual void Run(uint32_t n_samples) override;
-
-	virtual void Activate() override;
-	virtual void Deactivate() override;
-
+    virtual void Activate() override;
+    virtual void Deactivate() override;
 
 private:
+    void UpdateCompressorControls();
     void CaptureVu(float valueL, float valueR);
     void CaptureVu(float value);
     float vuValue = 0;
     uint32_t vuSampleCount = 0;
     uint32_t vuMaxSampleCount = 1;
 
-
     void UpdateControls();
     DbDezipper trimDezipper;
     DbDezipper outputDezipper;
     ControlDezipper dryWetDezipper;
 
-
-    OtaCompressor compressor;
+    dcomp::DynaCompDSP compressor;
 };
-
