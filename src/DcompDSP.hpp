@@ -246,16 +246,15 @@ namespace dcomp
             bypassed = bypass;
         }
 
-        inline void processStereo(float &sampleL, float &sampleR) noexcept
+        inline void processStereo(float inL, float inR, float &outputL, float &outputR) noexcept
         {
             if (bypassed)
             {
                 gainReduction = 0.0f;
+                outputL = inL; 
+                outputR = inR;
                 return;
             }
-
-            const float inL = sampleL;
-            const float inR = sampleR;
 
             // 1. Pre-OTA high-end emphasis filter network.
             const float boostedL = preFilterL.process(inL);
@@ -286,8 +285,8 @@ namespace dcomp
             envelope = capacitor;
             gainReduction = envelope; // for meter telemetry
 
-            sampleL = wetL;
-            sampleR = wetR;
+            outputL = wetL;
+            outputR = wetR;
         }
 
         // Returns 0 (fully released) to 1 (fully attacked). Not actually dB.
@@ -297,9 +296,9 @@ namespace dcomp
         // Sustained output level (peak, in Volts) at the OTA output at which Q4/Q5 begin to
         // conduct (0.7V at the detector inputs).
         static constexpr float kThreshold = 0.7f;
-        // The analysis' reference input: -12dBV(pp) 1 kHz sine, 0.126V peak, which settles at
+        // The analysis' reference input: -6dBV(pp) 1 kHz sine, 0.25 peak, which settles at
         // kThreshold with the envelope at its sustain point.
-        static constexpr float kCalibrationInputPeak = 0.126f;
+        static constexpr float kCalibrationInputPeak = 0.25f;
         static constexpr float kCalibrationHz = 1000.0f;
         // Iabc = (Vc5 - Vbe(Q2) - Vabc) / R. Vbe(Q2) ~ 0.6V; the Iabc pin of the OTA sits ~0.7V above ground.
         static constexpr float kIabcOffset = 1.3f / 9.0f;

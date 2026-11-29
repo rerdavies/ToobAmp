@@ -139,7 +139,7 @@ double GetFrequencyResponse(const std::function<float(float)> &filter, float f, 
     return Af2Db((float)amplitude);
 }
 
-TEST_CASE("ToobCompressor", "[ToobCompressor]")
+TEST_CASE("ToobOtaCompressor", "[ToobOtaCompressor]")
 {
     SECTION("InputStage")
     {

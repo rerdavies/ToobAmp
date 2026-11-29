@@ -24,14 +24,17 @@
 #include <chrono>
 #include <filesystem>
 #include <memory>
-#include "ToobCompressorInfo.hpp"
+#include "ToobOtaCompressorInfo.hpp"
 #include "DbDezipper.h"
 #include "ControlDezipper.h"
 #include "DcompDSP.hpp"
+#include "Filters/ChebyshevDownsamplingFilter.h"
 
 using namespace lv2c::lv2_plugin;
 using namespace compressor_plugin;
 using namespace toob;
+
+#define OTA_UPSAMPLING 1
 
 // help intellisense disambiguate between conflicting declarations.
 #include "InputPort.h"
@@ -41,22 +44,22 @@ namespace compressor_plugin
     using RangedInputPort = toob::RangedInputPort;
 };
 
-class ToobCompressor : public compressor_plugin::ToobCompressorBase
+class ToobOtaCompressor : public compressor_plugin::ToobOtaCompressorBase
 {
 public:
-    using super = compressor_plugin::ToobCompressorBase;
+    using super = compressor_plugin::ToobOtaCompressorBase;
 
     static Lv2Plugin *Create(double rate,
                              const char *bundle_path,
                              const LV2_Feature *const *features)
     {
-        return new ToobCompressor(rate, bundle_path, features);
+        return new ToobOtaCompressor(rate, bundle_path, features);
     }
-    ToobCompressor(double rate,
+    ToobOtaCompressor(double rate,
                    const char *bundle_path,
                    const LV2_Feature *const *features);
 
-    virtual ~ToobCompressor();
+    virtual ~ToobOtaCompressor();
 
     static constexpr const char *URI = "http://two-play.com/plugins/toob-compressor";
 
@@ -69,6 +72,8 @@ protected:
     virtual void Deactivate() override;
 
 private:
+    static constexpr float OUTPUT_TRIM = -11.0;
+
     void UpdateCompressorControls();
     void CaptureVu(float valueL, float valueR);
     void CaptureVu(float value);
@@ -80,6 +85,16 @@ private:
     DbDezipper trimDezipper;
     DbDezipper outputDezipper;
     ControlDezipper dryWetDezipper;
+
+#if OTA_UPSAMPLING
+    float lastValueL = 0;
+    float lastValueR = 0;
+
+    ChebyshevDownsamplingFilter upsamplingFilterL;
+    ChebyshevDownsamplingFilter upsamplingFilterR;
+    ChebyshevDownsamplingFilter downsamplingFilterL;
+    ChebyshevDownsamplingFilter downsamplingFilterR;
+#endif
 
     dcomp::DynaCompDSP compressor;
 };

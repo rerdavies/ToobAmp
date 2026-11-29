@@ -167,8 +167,8 @@ add_library(ToobAmpArch SHARED
     ${CMAKE_CURRENT_BINARY_DIR}/ToobMixInfo.hpp
     ToobMix.cpp ToobMix.hpp
 
-    ${CMAKE_CURRENT_BINARY_DIR}/ToobCompressorInfo.hpp
-    ToobCompressor.cpp ToobCompressor.hpp
+    ${CMAKE_CURRENT_BINARY_DIR}/ToobOtaCompressorInfo.hpp
+    ToobOtaCompressor.cpp ToobOtaCompressor.hpp
 
     #OtaCompressor.cpp OtaCompressor.hpp
 
@@ -549,21 +549,21 @@ add_custom_command(
 )
 
 if (YES)
-    configure_file(ToobAmp.lv2/ttl.in/ToobCompressor.ttl.in ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ToobCompressor.ttl)
+    configure_file(ToobAmp.lv2/ttl.in/ToobOtaCompressor.ttl.in ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ToobOtaCompressor.ttl)
 
     add_custom_command(
-        OUTPUT ToobCompressorInfo.hpp # Treated as relative to CMAKE_CURRENT_BINARY_DIR
+        OUTPUT ToobOtaCompressorInfo.hpp # Treated as relative to CMAKE_CURRENT_BINARY_DIR
         COMMAND generate_lv2c_plugin_info
         http://two-play.com/plugins/toob-compressor
         --ttl ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/
-        --out ${CMAKE_CURRENT_BINARY_DIR}/ToobCompressorInfo.hpp
-        --class ToobCompressorInfo
+        --out ${CMAKE_CURRENT_BINARY_DIR}/ToobOtaCompressorInfo.hpp
+        --class ToobOtaCompressorInfo
         --namespace compressor_plugin
-        --ui-base-class ToobCompressorUiBase
-        --plugin-base-class ToobCompressorBase
+        --ui-base-class ToobOtaCompressorUiBase
+        --plugin-base-class ToobOtaCompressorBase
         DEPENDS
         ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/manifest.ttl
-        ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ToobCompressor.ttl
+        ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ToobOtaCompressor.ttl
         generate_lv2c_plugin_info
     )
 endif()
@@ -1026,8 +1026,8 @@ if(TOOB_BUILD_UI)
         ${CMAKE_CURRENT_BINARY_DIR}/ToobMixInfo.hpp
         ToobMixUi.cpp
 
-        ${CMAKE_CURRENT_BINARY_DIR}/ToobCompressorInfo.hpp
-        ToobCompressorUi.cpp
+        ${CMAKE_CURRENT_BINARY_DIR}/ToobOtaCompressorInfo.hpp
+        ToobOtaCompressorUi.cpp
 
         ${CMAKE_CURRENT_BINARY_DIR}/ToobMultiEchoInfo.hpp
         ToobMultiEchoUi.cpp
@@ -1624,8 +1624,6 @@ install(FILES ${PROJECT_SOURCE_DIR}/MPL-2.0.md DESTINATION /usr/lib/lv2/ToobAmp.
 
 add_executable(toobAmpTest
     test/main.cpp
-    # test/ToobCompressorTests.cpp
-    # OtaCompressor.cpp OtaCompressor.hpp
 
     Filters/AudioFilter2.cpp Filters/AudioFilter2.h
     Filters/AudioFilter3.cpp Filters/AudioFilter3.h
