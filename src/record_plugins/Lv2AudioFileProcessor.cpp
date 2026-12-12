@@ -22,6 +22,7 @@
  */
 
 #include "Lv2AudioFileProcessor.hpp"
+#include "../ss.hpp"
 #include <cstring>
 #include <chrono>
 #include <iostream>
@@ -118,7 +119,8 @@ namespace
             {
                 throw std::runtime_error("Message too long.");
             }
-            std::strncpy(this->message, message.c_str(), sizeof(message));
+            std::strncpy(this->message, message.c_str(), sizeof(this->message)-1);
+            this->message[sizeof(this->message)] = 0;
             this->size = sizeof(BackgroundErrorCommmand) + message.length() - sizeof(message) + 1;
             this->size = (this->size + 3) & (~3);
         }
@@ -430,7 +432,11 @@ void Lv2AudioFileProcessor::Activate()
                 bool quit = false;
                 SetThreadName("tply_bg");
                 
-                SetRegularThreadPriority(0,-10);
+                try {
+                    SetRegularThreadPriority(0,-10);
+                } catch (const std::exception &e) {
+                    bgError(SS("Can't set background thread priority. " << e.what()).c_str());
+                }
                 
                 std::vector<uint8_t> buffer(2048);
                 BufferMessage *cmd = (BufferMessage *)buffer.data();
@@ -1503,7 +1509,7 @@ void Lv2AudioFileProcessor::bgError(const char *message)
 {
     bgReader.Close();
     BackgroundErrorCommmand errorCmd(message);
-    this->fromBackgroundQueue.write_packet(sizeof(errorCmd), (uint8_t *)&errorCmd);
+    this->fromBackgroundQueue.write_packet(errorCmd.size, (uint8_t *)&errorCmd);
 }
 
 void Lv2AudioFileProcessor::bgStopPlaying()
@@ -1539,10 +1545,10 @@ void Lv2AudioFileProcessor::OnUnderrunError()
 }
 void Lv2AudioFileProcessor::OnFgError(const char *message)
 {
-    // if (this->host)
-    // {
-    //     this->host->LogProcessorError(message);
-    // }
+    if (this->host)
+    {
+        this->host->LogProcessorError(message);
+    }
     fgResetPlaybackQueue();
     SetState(ProcessorState::Error);
 }

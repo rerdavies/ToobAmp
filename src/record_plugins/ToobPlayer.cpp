@@ -498,6 +498,7 @@ void ToobPlayer::OnProcessorStateChanged(
 }
 void ToobPlayer::LogProcessorError(const char *message)
 {
+    LogError(message);
 }
 void ToobPlayer::OnProcessorRecordingComplete(const char *fileName)
 {

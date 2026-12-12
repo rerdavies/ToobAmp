@@ -161,15 +161,34 @@ int toob::SetRegularThreadPriority(int threadPriority, int nice /*= 0*/)
                                   << ", allowed: " << priorityMin << "-" << priorityMax << "."));
     }
 
+    threadPriority = std::clamp(threadPriority,priorityMin,priorityMax);
+
+    
+
     sched_param schedParam{};
     schedParam.sched_priority = threadPriority;
     if (sched_setscheduler(0, schedPolicy, &schedParam) < 0)
     {
         throw std::logic_error(SS("Unable to set SCHED_OTHER policy: " << strerror(errno)));
     }
-    if (setpriority(PRIO_PROCESS, 0, nice) < 0)
+    int ret = setpriority(PRIO_PROCESS, 0, nice);
+    if (ret < 0)
     {
-        throw std::logic_error(SS("Unable to set thread nice value: " << strerror(errno)));
+        struct rlimit niceLimit;
+        if (getrlimit(RLIMIT_NICE, &niceLimit) < 0)
+        {
+            throw std::logic_error(SS("Unable to get the thread nice limit: " << strerror(errno)));
+        }
+
+        int minimumNice = 20 - static_cast<int>(niceLimit.rlim_cur);
+        minimumNice = std::clamp(minimumNice, -20, 19);
+        int clampedNice = std::clamp(nice, minimumNice, 19);
+
+        ret = setpriority(PRIO_PROCESS, 0, clampedNice);
+        if (ret < 0)
+        {
+            throw std::logic_error(SS("Unable to set thread nice value: " << strerror(errno) << " RLIMIT_NICE = " << niceLimit.rlim_cur));
+        }
     }
 
     return 0;
