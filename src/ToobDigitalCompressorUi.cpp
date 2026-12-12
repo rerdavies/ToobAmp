@@ -1,4 +1,4 @@
-// Copyright (c) Robin E. R. Davies
+// Copyright (c) 2025 Robin E. R. Davies
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy of
 // this software and associated documentation files (the "Software"), to deal in
@@ -17,51 +17,39 @@
 // IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 // CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-#pragma once
 
-#define DEFINE_LV2_PLUGIN_BASE
 
-#include <chrono>
-#include <filesystem>
-#include <memory>
-#include "ToobCompressorInfo.hpp"
-#include "ControlDezipper.h"
+#include "ToobDigitalCompressorInfo.hpp"
+#include "lv2c_ui/Lv2UI.hpp"
+#include "ToobUi.hpp"
 
-using namespace lv2c::lv2_plugin;
+using namespace lv2c::ui;
+using namespace lv2c;
 using namespace compressor_plugin;
 using namespace toob;
 
-
-#include "OtaCompressor.hpp"
-using namespace ota_compressor;
-class ToobCompressor : public compressor_plugin::ToobCompressorBase
-{
+class ToobDigitalCompressorUi: public ToobUi {
 public:
-	using super = compressor_plugin::ToobCompressorBase;
-
-	static Lv2Plugin *Create(double rate,
-							 const char *bundle_path,
-							 const LV2_Feature *const *features)
-	{
-		return new ToobCompressor(rate, bundle_path, features);
-	}
-	ToobCompressor(double rate,
-				   const char *bundle_path,
-				   const LV2_Feature *const *features);
-
-	virtual ~ToobCompressor();
-
-	static constexpr const char *URI = "http://two-play.com/plugins/toob-compressor";
-
-protected:
-
-	virtual void Compressor(uint32_t n_samples);
-
-	virtual void Run(uint32_t n_samples) override;
-
-	virtual void Activate() override;
-	virtual void Deactivate() override;
-private:
-    OtaCompressor compressor;
+    using super=ToobUi;
+    ToobDigitalCompressorUi();
 };
+
+
+
+ToobDigitalCompressorUi::ToobDigitalCompressorUi() : super(
+    ToobDigitalCompressorUiBase::Create(),
+    Lv2cSize(500,318), // default window size.
+    Lv2cSize(500,223), // default window size.)
+    "ToobDigitalCompressorLogo.svg"
+    )
+{
+}
+
+// Refereence this variable to get the linker to demand-link the entire .obj.
+
+REGISTRATION_DECLARATION Lv2UIRegistration<ToobDigitalCompressorUi> toobDigitalCompressorUiRegistration { ToobDigitalCompressorUiBase::UI_URI};
+
+
+
+
 

@@ -43,4 +43,40 @@ namespace toob {
             return filter.filter(input);
         }
     };
+
+    class UpSampler {
+    public: 
+        void Initialize(double sampleRate, int N);
+
+        void Reset();
+
+        void TickInput(float value);  // Call at the base rate.
+        float TickOutput(); // Call at the upsampled rate.
+
+    private: 
+        ChebyshevDownsamplingFilter upsamplingFilter;
+        
+        float lastSample = 0.0f;
+        float dx = 0.0f;
+        float dxScale = 0.25;
+
+    };
+    class DownSampler {
+    public: 
+        void Initialize(double baseSampleRate, int N);
+        
+        void Reset();
+
+        void TickInput(float value);  // Call N times at the upsampled rate.
+        float TickOutput(); // Call 1 time at the downsampled rate.
+
+    private: 
+        ChebyshevDownsamplingFilter downsamplingFilter;
+        
+        float lastSample = 0.0f;
+
+    };
+
+
+
 }

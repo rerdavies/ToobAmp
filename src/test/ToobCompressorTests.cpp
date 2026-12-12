@@ -22,16 +22,19 @@
  */
 
 #include "catch_include.hpp"
+#include "../LsNumerics/LsMath.hpp"
+#include "../WavWriter.hpp"
+
 #include <iostream>
-#include "../OtaCompressor.hpp"
+#include "../DynaCompDSP.hpp"
 #include <limits>
 #include <numbers>
 #include <functional>
 #include <fstream>
 
-#include "../ClaudeEmphasisFilter.hpp"
-
-using namespace ota_compressor;
+using namespace dcomp;
+using namespace toob;
+using namespace LsNumerics;
 
 static constexpr float DEFAULT_SAMPLE_RATE = 48000.0f*4;
 static std::vector<float> MakeSinWave(float sampleRate, float seconds, float f, float mag)
@@ -82,120 +85,71 @@ static inline bool float_equal(float v1, float v2, float tolerance)
     return std::abs(v2 - v1) <= tolerance;
 }
 
-template <typename T>
-bool CheckFrequencyResponse(T &filter, float f, float expectedDb, float magnitude = 1.0, float sampleRate = DEFAULT_SAMPLE_RATE, float toleranceDb = 1)
+
+TEST_CASE("OtaCompressor", "[OtaCompressor]")
 {
-    filter.Initialize(sampleRate);
-    std::vector<float> input = MakeSinWave(sampleRate, 1, f, magnitude);
-    std::vector<float> output(input.size());
-    if (f == 0)
+    SECTION("Compressor")
     {
-        for (size_t i = 0; i < input.size(); ++i)
+        auto run = [](float dbvPP, float f, float sensitivity, float seconds, std::vector<float> &output)
         {
-            input[i] = magnitude;
-        }
-    }
-    for (size_t i = 0; i < input.size(); ++i)
-    {
-        output[i] = filter.Tick(input[i]);
-    }
-    float min = VectorMin(output, output.size() / 10, output.size());
-    float max = VectorMax(output, output.size() / 10, output.size());
-    constexpr float TOLERANCE = 0.001;
-    return (float_equal(Af2Db(-min), expectedDb, toleranceDb)) && (float_equal(Af2Db(max), expectedDb, toleranceDb));
-}
-
-static void ApplyHannWindow(std::vector<float> &values)
-{
-    size_t N = values.size();
-    for (size_t i = 0; i < N; ++i)
-    {
-        float w = 0.5f * (1.0f - std::cos(2.0f * std::numbers::pi * i / (N - 1)));
-        values[i] *= w;
-    }
-}
-
-static double SignalPower(const std::vector<float> &values)
-{
-    double sum = 0;
-    for (float v : values)
-    {
-        sum += v * v;
-    }
-    return std::sqrt(sum / values.size());
-}
-
-double GetFrequencyResponse(const std::function<float(float)> &filter, float f, float magnitude = 0.1, float sampleRate = DEFAULT_SAMPLE_RATE)
-{
-    std::vector<float> input = MakeSinWave(sampleRate, 1, f, magnitude);
-    ApplyHannWindow(input);
-    std::vector<float> output(input.size());
-    for (size_t i = 0; i < input.size(); ++i)
-    {
-        output[i] = filter(input[i]);
-    }
-
-    double amplitude = SignalPower(output) / SignalPower(input);
-    return Af2Db((float)amplitude);
-}
-
-TEST_CASE("ToobCompressor", "[ToobCompressor]")
-{
-    SECTION("InputStage")
-    {
-        OtaInputStage inputStage;
-        inputStage.Initialize(DEFAULT_SAMPLE_RATE);
-
-        float expectedPeak = (2.4 - 0.62) * 0.5 * 0.5 * inputStage.Trim();
-        REQUIRE(CheckFrequencyResponse(inputStage, 1000, Af2Db(expectedPeak), 0.5));
-    }
-    SECTION("EmphasisStage")
-    {
-
-        // measured AC response from Spice Sims.
-        std::vector<std::pair<float, float>> simulationResponse = {
-            // Hz, dB
-            {10, -54.45},
-            {44.23, -41.31},
-            {98.91, -39.76},
-            {213.56, -39.27},
-            {498.88, -38.47},
-            {995.61, -36.54},
-            {995.61, -36.54},
-            {1995.6, -32.81},
-            {3090.4, -29.89},
-            {6500.0, -25.26},
-            {6500.0, -25.26},
-            {9847, -23.43},
-            {17850, -21.96},
-        };
-        ClaudeEmphasisFilter emphasisStage;
-        emphasisStage.SetSampleRate(DEFAULT_SAMPLE_RATE);
-
-        bool result = true;
-
-        using namespace std;
-
-        ofstream file("/tmp/emphasis.csv");
-        file << "Frequency,Expected,Actual\n";
-        for (auto &[f, expectedDb] : simulationResponse)
-        {
-            float actualDb = GetFrequencyResponse([&](float v)
-                                                  { return emphasisStage.Tick(v); }, f);
-            bool good = float_equal(actualDb, expectedDb, 2.0) || f < 50.0;
-            if (!good)
+            DynaCompDSP compressor;
+            compressor.initialize(DEFAULT_SAMPLE_RATE);
+            compressor.setParameters(sensitivity,1500,false);
+            std::vector<float> input = MakeSinWave(DEFAULT_SAMPLE_RATE, seconds, f, 0.5f * Db2Af(dbvPP));
+            output.resize(input.size());
+            for (size_t i = 0; i < input.size(); ++i)
             {
-                result = false;
+                output[i] = compressor.process(input[i]);
             }
-            std::cout << "EmphasisStage: " << f << " Hz: expected " << expectedDb << " dB, actual " << actualDb << " dB "
-                      << std::abs(actualDb - expectedDb) << " dB error"
-                      << (good ? "" : " FAILURE!")
-                      << std::endl;
-            file << f << "," << expectedDb << "," << actualDb << "\n";
+        };
+
+        auto writeWaveFile = [](const std::vector<float> &output) {
+            WavWriter writer;
+            writer.Open("/tmp/WavOutputTest.wav");
+            writer.Write(DEFAULT_SAMPLE_RATE, output,true);
+        };
+        std::vector<float> output;
+
+        // Sustained output level is regulated over a wide range of input levels.
+        float lastPeak = 0;
+        for (float dbvPP : {-36.0f, -24.0f, -12.0f})
+        {
+            run(dbvPP, 480, 1.0, 0.5, output);
+            float peak = VectorMax(output, output.size() * 9 / 10, output.size());
+            REQUIRE(peak > 0.70);
+            REQUIRE(peak < 0.8);
+            if (lastPeak != 0)
+            {
+                REQUIRE(Af2Db(peak / lastPeak) < 2.0);
+            }
+            lastPeak = peak;
+            writeWaveFile(output);
         }
-        REQUIRE(result);
-    }
-    SECTION("OtaCompressor")
-    {
+
+        // Onset of a loud signal overdrives the OTA, and then settles.
+        run(-12, 480, 1.0, 0.5, output);
+        size_t t10ms = (size_t)(DEFAULT_SAMPLE_RATE * 0.01);
+        float onsetPeak = VectorMax(output, 0, t10ms);
+        float settledPeak = VectorMax(output, output.size() * 9 / 10, output.size());
+
+        writeWaveFile(output);
+
+        REQUIRE(onsetPeak > 1.0);
+        REQUIRE(onsetPeak < 2.5);
+        REQUIRE(settledPeak < 0.8);
+
+        // Lower sensitivity produces less onset overdrive.
+        run(-12, 480, 0.0, 0.5, output);
+
+        REQUIRE(VectorMax(output, 0, t10ms) < onsetPeak * 0.8);
+
+        // Output is bounded and free of NaNs on extreme input.
+        run(20, 1000, 1.0, 0.2, output);
+        for (float v : output)
+        {
+            REQUIRE(std::isfinite(v));
+            REQUIRE(std::abs(v) < 3.0);
+        }
+        writeWaveFile(output);
     }
 }
