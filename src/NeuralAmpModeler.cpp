@@ -459,6 +459,7 @@ void NeuralAmpModeler::SetModel()
         cModelType.SetValue((float)fgModelMetadata.model_type);
         fgModelMetadata.model_weight = mNAM->GetModelWeight();
         cCurrentModelWeight.SetValue(fgModelMetadata.model_weight);
+        fgModelMetadata.flags = flags;
 
         if (this->backgroundProcessorState != BackgroundProcessorState::ForegroundProcessing)
         {
