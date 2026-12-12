@@ -97,12 +97,7 @@ you prefer to gain stage to a different level, adjust the Trim and Output contro
                 lv2:minimum -40.0 ;
                 lv2:maximum 40.0 ; 
                 units:unit units:db ;
-                lv2:scalePoint    
-                [
-                        rdfs:label "-INF" ;
-                        rdf:value -60.0
-                ];
-                rdfs:comment "Trim";
+                rdfs:comment "Input volume adjustment";
                 
         ],  
         [
@@ -189,7 +184,7 @@ you prefer to gain stage to a different level, adjust the Trim and Output contro
                         rdfs:label "-INF" ;
                         rdf:value -60.0
                 ];
-                rdfs:comment "Output";
+                rdfs:comment "Output volume adjustment";
                 
         ],  
         [
@@ -197,30 +192,15 @@ you prefer to gain stage to a different level, adjust the Trim and Output contro
                         lv2:InputPort ;
                 lv2:index 7;
                 lv2:symbol "inL" ;
-                lv2:name "In L"
+                lv2:name "In"
         ],
         [
                 a lv2:AudioPort ,
                         lv2:OutputPort ;
                 lv2:index 8 ;
                 lv2:symbol "outL" ;
-                lv2:name "Out L"
-        ],
-        [
-                a lv2:AudioPort ,
-                        lv2:InputPort ;
-                lv2:index 9 ;
-                lv2:symbol "inR" ;
-                lv2:name "In R"
-        ],
-        [
-                a lv2:AudioPort ,
-                        lv2:OutputPort ;
-                lv2:index 10 ;
-                lv2:symbol "outR" ;
-                lv2:name "Out R"
+                lv2:name "Out"
         ]
-
         .
 
 <http://two-play.com/plugins/toob-compressor-ui> 

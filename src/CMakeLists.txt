@@ -15,8 +15,13 @@ include_directories(${PROJECT_SOURCE_DIR}/modules)
 find_package(PkgConfig REQUIRED)
 
 find_package(Catch2 QUIET)
-set(TOOB_CATCH_VERSION3 (Catch2_VERSION VERSION_GREATER_EQUAL "3.0.0"))
-    add_definitions(-DTOOB_USE_CATCH3)
+set(TOOB_CATCH_VERSION3 FALSE)
+if(Catch2_VERSION VERSION_GREATER "3.0.0")
+    set(TOOB_CATCH_VERSION3 TRUE)
+endif()
+add_definitions(-DTOOB_USE_CATCH3)
+
+message(STATUS "Catch2 version: ${Catch2_VERSION} ${TOOB_CATCH_VERSION3}")
 
 set(CMAKE_MODULE_PATH ${PROJECT_BINARY_DIR}/modules/lv2cairo)
 #find_package(Lv2c REQUIRED)
@@ -169,6 +174,10 @@ add_library(ToobAmpArch SHARED
 
     ${CMAKE_CURRENT_BINARY_DIR}/ToobOtaCompressorInfo.hpp
     ToobOtaCompressor.cpp ToobOtaCompressor.hpp
+
+    ${CMAKE_CURRENT_BINARY_DIR}/ToobDigitalCompressorInfo.hpp
+    ToobDigitalCompressor.cpp ToobDigitalCompressor.hpp
+
 
     #OtaCompressor.cpp OtaCompressor.hpp
 
@@ -548,25 +557,42 @@ add_custom_command(
     generate_lv2c_plugin_info
 )
 
-if (YES)
-    configure_file(ToobAmp.lv2/ttl.in/ToobOtaCompressor.ttl.in ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ToobOtaCompressor.ttl)
+configure_file(ToobAmp.lv2/ttl.in/ToobOtaCompressor.ttl.in ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ToobOtaCompressor.ttl)
+
+add_custom_command(
+    OUTPUT ToobOtaCompressorInfo.hpp # Treated as relative to CMAKE_CURRENT_BINARY_DIR
+    COMMAND generate_lv2c_plugin_info
+    http://two-play.com/plugins/toob-compressor
+    --ttl ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/
+    --out ${CMAKE_CURRENT_BINARY_DIR}/ToobOtaCompressorInfo.hpp
+    --class ToobOtaCompressorInfo
+    --namespace compressor_plugin
+    --ui-base-class ToobOtaCompressorUiBase
+    --plugin-base-class ToobOtaCompressorBase
+    DEPENDS
+    ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/manifest.ttl
+    ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ToobOtaCompressor.ttl
+    generate_lv2c_plugin_info
+)
+
+    configure_file(ToobAmp.lv2/ttl.in/ToobDigitalCompressor.ttl.in ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ToobDigitalCompressor.ttl)
 
     add_custom_command(
-        OUTPUT ToobOtaCompressorInfo.hpp # Treated as relative to CMAKE_CURRENT_BINARY_DIR
+        OUTPUT ToobDigitalCompressorInfo.hpp # Treated as relative to CMAKE_CURRENT_BINARY_DIR
         COMMAND generate_lv2c_plugin_info
-        http://two-play.com/plugins/toob-compressor
+        http://two-play.com/plugins/toob-digital-compressor
         --ttl ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/
-        --out ${CMAKE_CURRENT_BINARY_DIR}/ToobOtaCompressorInfo.hpp
-        --class ToobOtaCompressorInfo
+        --out ${CMAKE_CURRENT_BINARY_DIR}/ToobDigitalCompressorInfo.hpp
+        --class ToobDigitalCompressorInfo
         --namespace compressor_plugin
-        --ui-base-class ToobOtaCompressorUiBase
-        --plugin-base-class ToobOtaCompressorBase
+        --ui-base-class ToobDigitalCompressorUiBase
+        --plugin-base-class ToobDigitalCompressorBase
         DEPENDS
         ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/manifest.ttl
-        ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ToobOtaCompressor.ttl
+        ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ToobDigitalCompressor.ttl
         generate_lv2c_plugin_info
     )
-endif()
+
 
 
 configure_file(ToobAmp.lv2/ttl.in/ToobWarmer.ttl.in ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ToobWarmer.ttl)
@@ -1028,6 +1054,10 @@ if(TOOB_BUILD_UI)
 
         ${CMAKE_CURRENT_BINARY_DIR}/ToobOtaCompressorInfo.hpp
         ToobOtaCompressorUi.cpp
+
+        ${CMAKE_CURRENT_BINARY_DIR}/ToobDigitalCompressorInfo.hpp
+        ToobDigitalCompressorUi.cpp
+
 
         ${CMAKE_CURRENT_BINARY_DIR}/ToobMultiEchoInfo.hpp
         ToobMultiEchoUi.cpp
@@ -1625,21 +1655,28 @@ install(FILES ${PROJECT_SOURCE_DIR}/MPL-2.0.md DESTINATION /usr/lib/lv2/ToobAmp.
 add_executable(toobAmpTest
     test/main.cpp
 
+    test/ToobCompressorTests.cpp
+    test/DigitalCompressorTests.cpp
     Filters/AudioFilter2.cpp Filters/AudioFilter2.h
     Filters/AudioFilter3.cpp Filters/AudioFilter3.h
     Filters/LowPassFilter.cpp Filters/LowPassFilter.h
     Filters/HighPassFilter.cpp Filters/HighPassFilter.h
     Filters/ShelvingFilter.cpp Filters/ShelvingFilter.h
     Filters/AudioFilter.cpp Filters/AudioFilter.h
+    WavWriter.cpp WavWriter.hpp
+    WavConstants.cpp WavConstants.hpp
+    WavGuid.cpp WavGuid.hpp
 
 )
 
 target_link_libraries(toobAmpTest PRIVATE Catch2::Catch2)
 
 if(Catch2_VERSION_MAJOR EQUAL 2)
+    message(STATUS, "Using Catch2 version 2")
     target_compile_definitions(toobAmpTest PRIVATE TOOB_AMP_CATCH2)
     
 elseif(Catch2_VERSION_MAJOR EQUAL 3)
+    message(STATUS, "Using Catch2 version 2")
     target_compile_definitions(toobAmpTest PRIVATE TOOB_AMP_CATCH3)
 else()
     message(FATAL_ERROR "Unsupported Catch2 version: ${Catch2_VERSION}")

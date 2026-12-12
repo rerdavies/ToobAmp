@@ -27,7 +27,7 @@
 #include "ToobOtaCompressorInfo.hpp"
 #include "DbDezipper.h"
 #include "ControlDezipper.h"
-#include "DcompDSP.hpp"
+#include "DynaCompDSP.hpp"
 #include "Filters/ChebyshevDownsamplingFilter.h"
 
 using namespace lv2c::lv2_plugin;
@@ -88,12 +88,9 @@ private:
 
 #if OTA_UPSAMPLING
     float lastValueL = 0;
-    float lastValueR = 0;
 
     ChebyshevDownsamplingFilter upsamplingFilterL;
-    ChebyshevDownsamplingFilter upsamplingFilterR;
     ChebyshevDownsamplingFilter downsamplingFilterL;
-    ChebyshevDownsamplingFilter downsamplingFilterR;
 #endif
 
     dcomp::DynaCompDSP compressor;

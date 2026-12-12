@@ -24,17 +24,17 @@
 #include <chrono>
 #include <filesystem>
 #include <memory>
-#include "ToobOtaCompressorInfo.hpp"
+#include "ToobDigitalCompressorInfo.hpp"
 #include "DbDezipper.h"
 #include "ControlDezipper.h"
-#include "DcompDSP.hpp"
+#include "DigitalCompressorDSP.hpp"
 #include "Filters/ChebyshevDownsamplingFilter.h"
 
 using namespace lv2c::lv2_plugin;
 using namespace compressor_plugin;
 using namespace toob;
 
-#define OTA_UPSAMPLING 1
+#define DIGITAL_COMPRESSOR_UPSAMPLING 1
 
 // help intellisense disambiguate between conflicting declarations.
 #include "InputPort.h"
@@ -44,24 +44,24 @@ namespace compressor_plugin
     using RangedInputPort = toob::RangedInputPort;
 };
 
-class ToobOtaCompressor : public compressor_plugin::ToobOtaCompressorBase
+class ToobDigitalCompressor : public compressor_plugin::ToobDigitalCompressorBase
 {
 public:
-    using super = compressor_plugin::ToobOtaCompressorBase;
+    using super = compressor_plugin::ToobDigitalCompressorBase;
 
     static Lv2Plugin *Create(double rate,
                              const char *bundle_path,
                              const LV2_Feature *const *features)
     {
-        return new ToobOtaCompressor(rate, bundle_path, features);
+        return new ToobDigitalCompressor(rate, bundle_path, features);
     }
-    ToobOtaCompressor(double rate,
+    ToobDigitalCompressor(double rate,
                    const char *bundle_path,
                    const LV2_Feature *const *features);
 
-    virtual ~ToobOtaCompressor();
+    virtual ~ToobDigitalCompressor();
 
-    static constexpr const char *URI = "http://two-play.com/plugins/toob-compressor";
+    static constexpr const char *URI = "http://two-play.com/plugins/toob-digital-compressor";
 
 protected:
     virtual void Compressor(uint32_t n_samples);
@@ -72,21 +72,16 @@ protected:
     virtual void Deactivate() override;
 
 private:
-    static constexpr float OUTPUT_TRIM = -11.0;
+    static constexpr float OUTPUT_TRIM = -18.0;
 
     void UpdateCompressorControls();
-    void CaptureVu(float valueL, float valueR);
-    void CaptureVu(float value);
-    float vuValue = 0;
-    uint32_t vuSampleCount = 0;
-    uint32_t vuMaxSampleCount = 1;
 
     void UpdateControls();
     DbDezipper trimDezipper;
     DbDezipper outputDezipper;
     ControlDezipper dryWetDezipper;
 
-#if OTA_UPSAMPLING
+#if DIGITAL_COMPRESSOR_UPSAMPLING
     float lastValueL = 0;
     float lastValueR = 0;
 
@@ -96,5 +91,5 @@ private:
     ChebyshevDownsamplingFilter downsamplingFilterR;
 #endif
 
-    dcomp::DynaCompDSP compressor;
+    dcomp::DigitalCompressorDSP compressor;
 };

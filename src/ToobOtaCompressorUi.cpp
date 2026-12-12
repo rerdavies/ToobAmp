@@ -47,7 +47,7 @@ ToobOtaCompressorUi::ToobOtaCompressorUi() : super(
 
 // Refereence this variable to get the linker to demand-link the entire .obj.
 
-REGISTRATION_DECLARATION Lv2UIRegistration<ToobOtaCompressorUi> toobCompressorUiRegistration { ToobOtaCompressorUiBase::UI_URI};
+REGISTRATION_DECLARATION Lv2UIRegistration<ToobOtaCompressorUi> toobOtaCompressorUiRegistration { ToobOtaCompressorUiBase::UI_URI};
 
 
 

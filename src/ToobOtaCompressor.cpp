@@ -27,7 +27,7 @@ ToobOtaCompressor::ToobOtaCompressor(double rate,
 {
 #if OTA_UPSAMPLING
     double upsampledRate = rate * 4;
-    compressor.prepare(upsampledRate);
+    compressor.initialize(upsampledRate);
 #else
     compressor.prepare(rate);
 #endif
@@ -54,9 +54,7 @@ ToobOtaCompressor::ToobOtaCompressor(double rate,
 
 #if OTA_UPSAMPLING
     upsamplingFilterL.Design(upsampledRate, 0.5, downsamplingCutoff, BANDSTOP_DB, downsamplingBandStop);
-    upsamplingFilterR.Design(upsampledRate, 0.5, downsamplingCutoff, BANDSTOP_DB, downsamplingBandStop);
     downsamplingFilterL.Design(upsampledRate, 0.5, downsamplingCutoff, BANDSTOP_DB, downsamplingBandStop);
-    downsamplingFilterR.Design(upsampledRate, 0.5, downsamplingCutoff, BANDSTOP_DB, downsamplingBandStop);
 #endif
 }
 
@@ -69,13 +67,14 @@ void ToobOtaCompressor::Activate()
     compressor.reset();
     trimDezipper.Reset(this->trim.GetDb());
     outputDezipper.Reset(this->output.GetDb()+OUTPUT_TRIM);
+    dryWetDezipper.To(this->dryWet.GetValue(),0);
+
     trimOut.Reset();
     compressorEnvelope.Reset(0);
 
     UpdateCompressorControls();
 #if OTA_UPSAMPLING
     lastValueL = 0.0f;
-    lastValueR = 0.0f;
 #endif
 }
 void ToobOtaCompressor::Deactivate()
@@ -129,19 +128,12 @@ void ToobOtaCompressor::CaptureVu(float valueL, float valueR)
 void ToobOtaCompressor::Compressor(uint32_t n_samples)
 {
     const float *inL = this->inL.Get();
-    const float *inR = this->inR.Get();
-    if (inR == nullptr)
-    {
-        inR = inL;
-    }
 
     // stereo.
     float *outL = this->outL.Get();
-    float *outR = this->outR.Get();
-
+    
 #if OTA_UPSAMPLING
     float lastValueL = this->lastValueL;
-    float lastValueR = this->lastValueR;
 #endif
 
     for (size_t i = 0; i < n_samples; ++i)
@@ -152,56 +144,42 @@ void ToobOtaCompressor::Compressor(uint32_t n_samples)
         float dryWet = this->dryWetDezipper.Tick();
 
         float inLValue = inL[i];
-        float inRValue = inR[i];
-        float trimmedInL = inLValue * trim, trimmedInR = inRValue * trim;
-        CaptureVu(trimmedInL, trimmedInR);
+        float trimmedInL = inLValue * trim;
+        CaptureVu(trimmedInL);
 
         // To upsample, linear interpolate supersampled values, and smooth with the upsamplingFilter.
         float resultL, resultR;
 
 #if OTA_UPSAMPLING
         float dxL = (trimmedInL - lastValueL) * 0.25;
-        float dxR = (trimmedInR - lastValueR) * 0.256;
 
-        float compressorOutL, compressorOutR;
+        float compressorOutL;
 
         float superLeft = lastValueL;
-        float superRight = lastValueR;
 
         for (int i = 0; i < 4; ++i)
         {
             const float compressorInL = upsamplingFilterL.Tick(superLeft);
-            const float compressorInR = upsamplingFilterR.Tick(superRight);
 
-            compressor.processStereo(compressorInL, compressorInR, compressorOutL, compressorOutR);
+            compressorOutL = compressor.process(compressorInL);
 
             // To downsample, lowpass to downsampled nyquist rate, and decimate.
             resultL = downsamplingFilterL.Tick(compressorOutL);
-            resultR = downsamplingFilterR.Tick(compressorOutR);
 
             superLeft += dxL;
-            superRight += dxR;
         }
         lastValueL = trimmedInL;
-        lastValueR = trimmedInR;
 #else
-        compressor.processStereo(trimmedInL, trimmedInR, resultL, resultR);
+        resultL = compressor.process(trimmedInL);
 #endif
         resultL *= output;
         resultR *= output;
         resultL = (1.0f - dryWet) * inLValue + resultL * dryWet;
-        resultR = (1.0 - dryWet) * inRValue + resultR * dryWet;
 
         outL[i] = resultL;
-        if (outR)
-        {
-            outR[i] = resultR;
-            // outR[i] = inLValue; // yyy: DELETE ME! Debug artifact!
-        }
     }
 #if OTA_UPSAMPLING
     this->lastValueL = lastValueL;
-    this->lastValueR = lastValueR;
 #endif
 }
 
@@ -215,4 +193,4 @@ void ToobOtaCompressor::Run(uint32_t n_samples)
     LsNumerics::restore_denorms(fp_state);
 }
 
-REGISTRATION_DECLARATION PluginRegistration<ToobOtaCompressor> toobCompressorRegistration(ToobOtaCompressor::URI);
+REGISTRATION_DECLARATION PluginRegistration<ToobOtaCompressor> toobOtaCompressorRegistration(ToobOtaCompressor::URI);

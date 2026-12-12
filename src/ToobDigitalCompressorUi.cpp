@@ -19,7 +19,7 @@
 
 
 
-#include "ToobOtaCompressorInfo.hpp"
+#include "ToobDigitalCompressorInfo.hpp"
 #include "lv2c_ui/Lv2UI.hpp"
 #include "ToobUi.hpp"
 
@@ -28,26 +28,26 @@ using namespace lv2c;
 using namespace compressor_plugin;
 using namespace toob;
 
-class ToobOtaCompressorUi: public ToobUi {
+class ToobDigitalCompressorUi: public ToobUi {
 public:
     using super=ToobUi;
-    ToobOtaCompressorUi();
+    ToobDigitalCompressorUi();
 };
 
 
 
-ToobOtaCompressorUi::ToobOtaCompressorUi() : super(
-    ToobOtaCompressorUiBase::Create(),
+ToobDigitalCompressorUi::ToobDigitalCompressorUi() : super(
+    ToobDigitalCompressorUiBase::Create(),
     Lv2cSize(500,318), // default window size.
     Lv2cSize(500,223), // default window size.)
-    "ToobOtaCompressorLogo.svg"
+    "ToobDigitalCompressorLogo.svg"
     )
 {
 }
 
 // Refereence this variable to get the linker to demand-link the entire .obj.
 
-REGISTRATION_DECLARATION Lv2UIRegistration<ToobOtaCompressorUi> toobCompressorUiRegistration { ToobOtaCompressorUiBase::UI_URI};
+REGISTRATION_DECLARATION Lv2UIRegistration<ToobDigitalCompressorUi> toobDigitalCompressorUiRegistration { ToobDigitalCompressorUiBase::UI_URI};
 
 
 

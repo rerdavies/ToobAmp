@@ -147,7 +147,7 @@ namespace dcomp
     public:
         DynaCompDSP() = default;
 
-        void prepare(double sr) noexcept
+        void initialize(double sr) noexcept
         {
             sampleRate = static_cast<float>(sr);
 
@@ -177,7 +177,6 @@ namespace dcomp
             const float a2 = den2 * invDen0;
 
             preFilterL.setCoefficients(b0, b1, b2, a1, a2);
-            preFilterR.setCoefficients(b0, b1, b2, a1, a2);
 
             // Magnitude of the pre-OTA network at the 1 kHz calibration frequency.
             {
@@ -192,7 +191,6 @@ namespace dcomp
 
             // Post-OTA filter: 10 kHz 2nd-order Butterworth low-pass
             postFilterL.setCutoff(10000.0f, sampleRate);
-            postFilterR.setCutoff(10000.0f, sampleRate);
 
             reset();
         }
@@ -204,9 +202,7 @@ namespace dcomp
             gainReduction = 0.0f;
 
             preFilterL.reset();
-            preFilterR.reset();
             postFilterL.reset();
-            postFilterR.reset();
         }
 
         // releaseMs is the time constant of the C5 charge: R3 * C5. It is implemented by changing R3
@@ -246,19 +242,16 @@ namespace dcomp
             bypassed = bypass;
         }
 
-        inline void processStereo(float inL, float inR, float &outputL, float &outputR) noexcept
+        inline float  process(float inL) noexcept
         {
             if (bypassed)
             {
                 gainReduction = 0.0f;
-                outputL = inL; 
-                outputR = inR;
-                return;
+                return inL;
             }
 
             // 1. Pre-OTA high-end emphasis filter network.
             const float boostedL = preFilterL.process(inL);
-            const float boostedR = preFilterR.process(inR);
 
             // 2. Gain: Iabc is proportional to (Vc5 - offset), so the OTA gain is linear in
             // C5's voltage (not in dB). capacitor is Vc5 / 9V.
@@ -268,16 +261,14 @@ namespace dcomp
             // 3. OTA. The output saturates at about +/-2V. (The OTA clips on output current;
             // in practice it only clips when the envelope has released and a transient arrives.)
             const float otaOutL = kOtaClip * std::tanh(boostedL * gain * (1.0f / kOtaClip));
-            const float otaOutR = kOtaClip * std::tanh(boostedR * gain * (1.0f / kOtaClip));
 
             // 4. Post-OTA 10 kHz low-pass filter.
             const float wetL = postFilterL.process(otaOutL);
-            const float wetR = postFilterR.process(otaOutR);
 
             // 5. Envelope generator, driven by the OTA OUTPUT (feedback topology).
             // C5 charges toward the rail (release), and Q4/Q5 drain it when the output exceeds
             // the threshold (attack). A single detector serves both channels, so we use the louder one.
-            const float peak = std::max(std::abs(otaOutL), std::abs(otaOutR));
+            const float peak = std::abs(otaOutL);
             const float excess = std::max(peak - kThreshold, 0.0f);
             const float delta = (1.0f - capacitor) * releaseRate - excess * attackRate;
             capacitor += std::max(delta, -maxDrainFraction * std::max(capacitor - kIabcOffset, 0.0f));
@@ -285,8 +276,7 @@ namespace dcomp
             envelope = capacitor;
             gainReduction = envelope; // for meter telemetry
 
-            outputL = wetL;
-            outputR = wetR;
+            return wetL;
         }
 
         // Returns 0 (fully released) to 1 (fully attacked). Not actually dB.
@@ -326,9 +316,7 @@ namespace dcomp
         float gainReduction = 0.0f;
 
         DirectBiquad preFilterL;
-        DirectBiquad preFilterR;
 
         ButterworthLowpass postFilterL;
-        ButterworthLowpass postFilterR;
     };
 }
