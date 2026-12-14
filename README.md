@@ -257,7 +257,7 @@ Run the following commands to install prerequisites:
      sudo apt install -y build-essential cmake ninja-build git 
      sudo apt install -y lv2-dev libboost-iostreams-dev libflac++-dev zlib1g-dev libdbus-1-dev \
         libcairo2-dev libpango1.0-dev catch2 librsvg2-dev liblilv-dev  libxrandr-dev \
-        libboost-iostreams-dev catch2 librsvg2-dev
+        libboost-iostreams-dev catch2 librsvg2-dev libzstd-dev
 
      Fi
 
