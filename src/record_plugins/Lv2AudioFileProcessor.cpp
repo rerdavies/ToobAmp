@@ -120,7 +120,7 @@ namespace
                 throw std::runtime_error("Message too long.");
             }
             std::strncpy(this->message, message.c_str(), sizeof(this->message)-1);
-            this->message[sizeof(this->message)] = 0;
+            this->message[sizeof(this->message)-1] = 0;
             this->size = sizeof(BackgroundErrorCommmand) + message.length() - sizeof(message) + 1;
             this->size = (this->size + 3) & (~3);
         }
