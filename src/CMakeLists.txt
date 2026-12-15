@@ -58,7 +58,7 @@ endif()
 
 
 
-set(FLAC_LIBS FLAC++.a FLAC.a ogg.a)
+set(FLAC_LIBS FLAC++.a FLAC.so ogg.so)
 
 
 
