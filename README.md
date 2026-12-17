@@ -1,6 +1,6 @@
 # ToobAmp LV2 Guitar Amp Plugins
 
-### v1.4.87
+### v1.4.88
 
 The ToobAmp Project provides 28 high-quality LV2 audio plugins designed for use as guitar effects. The set of plugins provides a
 no-nonsense, foundation set of effects pedals to get you started. The plugins are primarily designed for use
@@ -64,15 +64,15 @@ with other Debian-based Linux distributions.
 
 Downloads:
 
-* [Rasberry PI OS 64-bit Bookworm or later (ARM 64)](https://github.com/rerdavies/ToobAmp/releases/download/v1.4.87/toobamp_1.4.87_arm64.deb)
-* [Ubuntu 22.04 or later (ARM 64)](https://github.com/rerdavies/ToobAmp/releases/download/v1.4.87/toobamp_1.4.87_arm64.deb)
-* [Ubuntu 22.04 or later (x64/amd64)](https://github.com/rerdavies/ToobAmp/releases/download/v1.4.87/toobamp_1.4.87_amd64.deb)
+* [Rasberry PI OS 64-bit Bookworm or later (ARM 64)](https://github.com/rerdavies/ToobAmp/releases/download/v1.4.88/toobamp_1.4.88_arm64.deb)
+* [Ubuntu 22.04 or later (ARM 64)](https://github.com/rerdavies/ToobAmp/releases/download/v1.4.88/toobamp_1.4.88_arm64.deb)
+* [Ubuntu 22.04 or later (x64/amd64)](https://github.com/rerdavies/ToobAmp/releases/download/v1.4.88/toobamp_1.4.88_amd64.deb)
 
 Download the appropriate package for your sytems. Run the following shell commands to install the packages:
 
     sudo apt update
     cd ~/Downloads
-    sudo apt-get install  ./toobamp_1.4.87_arm64.deb   # adjust as appropropriate
+    sudo apt-get install  ./toobamp_1.4.88_arm64.deb   # adjust as appropropriate
     
 Note that you MUST use `apt-get`, and NOT `apt` to install ToobAmp, becaue `apt` will not correctly install dependencies. You can safely ignore the permission warning
 given by `apt-get`.
@@ -346,6 +346,13 @@ The AMD64 Release build of ToobAmp contain binaries that are optimized for eithe
 Note that both scripts run clean builds, so they will take a while to complete; and both scripts leave the state of the CMake build directory in a state that is not suitable for development builds. You should run `./config.sh` (or Ctrl+Shift+P/"CMake: delete cache and reconfigure", from Visual Studio Code) after running either of the release build scripts to get back to a state where you can do development builds. 
 
 # Releases Notes
+
+### v1.4.88
+- New TooB OTA Compressor plugin. Emulation of classic Dynacomp and Ross compressors.
+- New TooB Digital Compressor plugin. A general-purpose digital compressor.
+- Fix TooB Play/Record plugins not working on Ubuntu 26.04
+- Fix build issues on Ubuntu 26.04
+- Package install issues on Ubuntu 26.04, Raspberry Pi OS Trixie
 
 ### v1.4.87
 - New TooB OTA Compressor plugin. Emulation of classic Dynacomp and Ross compressors.
