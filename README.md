@@ -352,13 +352,7 @@ Note that both scripts run clean builds, so they will take a while to complete; 
 - New TooB Digital Compressor plugin. A general-purpose digital compressor.
 - Fix TooB Play/Record plugins not working on Ubuntu 26.04
 - Fix build issues on Ubuntu 26.04
-- Package install issues on Ubuntu 26.04, Raspberry Pi OS Trixie
-
-### v1.4.87
-- New TooB OTA Compressor plugin. Emulation of classic Dynacomp and Ross compressors.
-- New TooB Digital Compressor plugin. A general-purpose digital compressor.
-- Fix TooB Play/Record plugins not working on Ubuntu 26.04
-- Fix build issues on Ubuntu 26.04
+- Package install issues on Ubuntu 26.04, Raspberry Pi OS Trixie in 1.4.87
 
 ### v1.3.86
 - Toob File Player: Prevent audio xruns when loading files.
