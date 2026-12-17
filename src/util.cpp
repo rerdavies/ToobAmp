@@ -30,7 +30,9 @@
 #include <mutex>
 #include <fstream>
 #include <fcntl.h>
+#include <sys/resource.h>
 #include <unistd.h>
+#include <algorithm>
 
 using namespace toob;
 
@@ -143,6 +145,55 @@ int toob::SetRtThreadPriority(int schedPriority)
 #endif
 
     return 0;
+}
+
+int toob::SetRegularThreadPriority(int threadPriority, int nice /*= 0*/)
+{
+    const int schedPolicy = SCHED_OTHER;
+    const int priorityMin = sched_get_priority_min(schedPolicy);
+    const int priorityMax = sched_get_priority_max(schedPolicy);
+    if (priorityMin < 0 || priorityMax < 0)
+    {
+        throw std::logic_error(SS("Unable to get SCHED_OTHER priority range: " << strerror(errno)));
+    }
+    if (threadPriority < priorityMin || threadPriority > priorityMax)
+    {
+        throw std::logic_error(SS("Priority not allowed for SCHED_OTHER. Requested: " << threadPriority
+                                  << ", allowed: " << priorityMin << "-" << priorityMax << "."));
+    }
+
+    threadPriority = std::clamp(threadPriority,priorityMin,priorityMax);
+
+    
+
+    sched_param schedParam{};
+    schedParam.sched_priority = threadPriority;
+    if (sched_setscheduler(0, schedPolicy, &schedParam) < 0)
+    {
+        throw std::logic_error(SS("Unable to set SCHED_OTHER policy: " << strerror(errno)));
+    }
+    int ret = setpriority(PRIO_PROCESS, 0, nice);
+    if (ret < 0)
+    {
+        struct rlimit niceLimit;
+        if (getrlimit(RLIMIT_NICE, &niceLimit) < 0)
+        {
+            throw std::logic_error(SS("Unable to get the thread nice limit: " << strerror(errno)));
+        }
+
+        int minimumNice = 20 - static_cast<int>(niceLimit.rlim_cur);
+        minimumNice = std::clamp(minimumNice, -20, 19);
+        int clampedNice = std::clamp(nice, minimumNice, 19);
+
+        ret = setpriority(PRIO_PROCESS, 0, clampedNice);
+        if (ret < 0)
+        {
+            throw std::logic_error(SS("Unable to set thread nice value: " << strerror(errno) << " RLIMIT_NICE = " << niceLimit.rlim_cur));
+        }
+    }
+
+    return 0;
+
 }
 
 
