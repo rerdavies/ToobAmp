@@ -1,0 +1,112 @@
+<div class="toob-three-band-eq">
+
+    <div class="toob-panel">
+
+        <!-- mod-ui drags the plugin by this element, and zooms into the plugin when it is clicked.
+             Both need the class mod-drag-handle; the controls sit above it. -->
+        <div mod-role="drag-handle" class="mod-drag-handle toob-drag-handle"></div>
+
+        <div class="toob-plot-cell" style="left:20px; top:22px; width:284px; height:100px;">
+            <canvas class="toob-plot" toob-role="response" width="568" height="200"></canvas>
+        </div>
+
+        <div class="toob-cell" style="left:12px; top:126px;">
+            <span class="toob-label">BASS</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="bass"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="bass"></div>
+        </div>
+
+        <div class="toob-cell" style="left:112px; top:126px;">
+            <span class="toob-label">MID</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="mid"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="mid"></div>
+        </div>
+
+        <div class="toob-cell" style="left:212px; top:126px;">
+            <span class="toob-label">TREBLE</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="treble"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="treble"></div>
+        </div>
+
+        <div class="toob-cell" style="left:312px; top:126px;">
+            <span class="toob-label">GAIN</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="gain"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="gain"></div>
+        </div>
+
+        <!-- on / off: mod-ui's own bypass control. Its light gets the class "on" while
+             the plugin is active and "off" while it is bypassed. -->
+        <div class="toob-switch" style="left:384px; top:14px;">
+            <span class="toob-label">ON/OFF</span>
+            <div class="toob-pill" mod-role="bypass" title="On / off">
+                <div class="toob-pill-light" mod-role="bypass-light"><i></i></div>
+            </div>
+        </div>
+
+        <!-- presets: mod-ui lists the plugin's presets in effect.presets. Picking one fires a
+             change event on the mod-role="presets" element whose value is the preset URI. -->
+        <div class="toob-preset-group">
+            <span class="toob-label">PRESET</span>
+            <div class="toob-preset" mod-role="presets">
+                <div class="toob-preset-name" toob-role="preset-name">Presets</div>
+                <div class="toob-preset-save" toob-role="preset-save" title="Save preset"></div>
+                <div class="toob-preset-list" toob-role="preset-list">
+                    {{#effect.presets}}
+                    <div class="toob-preset-item" mod-role="enumeration-option" mod-uri="{{uri}}" mod-path="{{path}}">{{label}}</div>
+                    {{/effect.presets}}
+                </div>
+            </div>
+        </div>
+
+        <!-- footer -->
+        <div class="toob-footer">
+            <div class="toob-logo"></div>
+            <span class="toob-variant">(Mono)</span>
+            <span class="toob-credit">made by Robin Davies</span>
+        </div>
+
+    </div>
+
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>

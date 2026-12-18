@@ -1,81 +1,125 @@
-<div class="mod-pedal mod-rack-reaktor{{{cns}}} mod-rack-tone-stack{{{cns}}}">
-    <script id="ToobFrequencyScript" src="/resources/js/ToobFrequencyPlot.js{{{ns}}}" type="application/javascript"  />
-        <div mod-role="drag-handle" class="mod-drag-handle" style="height:100%; width: 100%"></div>
-            <div class="mod-control-group">
-                <div class="toob_column_grid" style="height: 100%">
-                    <div class="toob_column">
-                        <div class="mod-switch clearfix" mod-role="bypass">
-                            <div class="mod-switch-image" mod-role="bypass-light"></div>
-                        </div>
-                    </div>
-                    <div class="toob_column" >
-                        <div class="toob_row_grid" style="flex-flow: row wrap; width: 180px" >
-                            <div style="width: 180px" class="toob_row">
-                                {{#controls.3}}
-                                <div class="toob-amp-model" title="{{comment}}">
-                                    <div class="toob-amp-model-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}" mod-widget="switch"></div>
-                                </div>
-                                {{/controls.3}}
-                            </div>
-                            <div id="toob_tonestack_fresp" class="toob_frequency_response toob_tonestack_fresp toob_row" 
-                                />
-                            {{#controls.0}}
-                            <div class="mod-bakelite toob_row" title="{{comment}}">
-                                <div class="mod-bakelite-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
-                                <span class="mod-bakelite-title">{{name}}</span>
-                            </div>
-                            {{/controls.0}}
-                            {{#controls.1}}
-                            <div class="mod-bakelite toob_row" title="{{comment}}">
-                                <div class="mod-bakelite-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
-                                <span class="mod-bakelite-title">{{name}}</span>
-                            </div>
-                            {{/controls.1}}
-                            {{#controls.2}}
-                            <div class="mod-bakelite toob_row" title="{{comment}}">
-                                <div class="mod-bakelite-image" mod-role="input-control-port" mod-port-symbol="{{symbol}}"></div>
-                                <span class="mod-bakelite-title">{{name}}</span>
-                            </div>
-                            {{/controls.2}}
-                        </div>
-                    </div>
+<div class="toob-tone-stack">
+
+    <div class="toob-panel">
+
+        <!-- mod-ui drags the plugin by this element, and zooms into the plugin when it is clicked.
+             Both need the class mod-drag-handle; the controls sit above it. -->
+        <div mod-role="drag-handle" class="mod-drag-handle toob-drag-handle"></div>
+
+        <div class="toob-frame" style="left:12px; top:14px; width:516px; height:148px;"><span class="toob-frame-title">EQ</span></div>
+
+        <div class="toob-plot-cell" style="left:28px; top:50px; width:184px; height:100px;">
+            <canvas class="toob-plot" toob-role="response" width="368" height="200"></canvas>
+        </div>
+
+        <div class="toob-cell" style="left:220px; top:42px;">
+            <span class="toob-label">BASS</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="bass"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="bass"></div>
+        </div>
+
+        <div class="toob-cell" style="left:320px; top:42px;">
+            <span class="toob-label">MID</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="mid"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="mid"></div>
+        </div>
+
+        <div class="toob-cell" style="left:420px; top:42px;">
+            <span class="toob-label">TREBLE</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="treble"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="treble"></div>
+        </div>
+
+        <div class="toob-cell" style="left:534px; top:14px;">
+            <span class="toob-label">MODEL</span>
+            <div class="toob-select" mod-role="input-control-port" mod-port-symbol="ampmodel" mod-widget="custom-select">
+                <div class="toob-select-value" mod-role="input-control-value" mod-port-symbol="ampmodel"></div>
+                <div class="mod-enumerated-list">
+                    <div mod-role="enumeration-option" mod-port-value="0">Bassman</div>
+                    <div mod-role="enumeration-option" mod-port-value="1">JCM8000</div>
+                    <div mod-role="enumeration-option" mod-port-value="2">Baxandall</div>
                 </div>
             </div>
         </div>
+
+        <div class="toob-cell" style="left:634px; top:14px;">
+            <span class="toob-label">GAIN</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="gain"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="gain"></div>
+        </div>
+
+        <!-- on / off: mod-ui's own bypass control. Its light gets the class "on" while
+             the plugin is active and "off" while it is bypassed. -->
+        <div class="toob-switch" style="left:790px; top:14px;">
+            <span class="toob-label">ON/OFF</span>
+            <div class="toob-pill" mod-role="bypass" title="On / off">
+                <div class="toob-pill-light" mod-role="bypass-light"><i></i></div>
+            </div>
+        </div>
+
+        <!-- presets: mod-ui lists the plugin's presets in effect.presets. Picking one fires a
+             change event on the mod-role="presets" element whose value is the preset URI. -->
+        <div class="toob-preset-group">
+            <span class="toob-label">PRESET</span>
+            <div class="toob-preset" mod-role="presets">
+                <div class="toob-preset-name" toob-role="preset-name">Presets</div>
+                <div class="toob-preset-save" toob-role="preset-save" title="Save preset"></div>
+                <div class="toob-preset-list" toob-role="preset-list">
+                    {{#effect.presets}}
+                    <div class="toob-preset-item" mod-role="enumeration-option" mod-uri="{{uri}}" mod-path="{{path}}">{{label}}</div>
+                    {{/effect.presets}}
+                </div>
+            </div>
+        </div>
+
+        <!-- footer -->
+        <div class="toob-footer">
+            <div class="toob-logo"></div>
+            <span class="toob-credit">made by Robin Davies</span>
+        </div>
+
     </div>
+
     <div class="mod-pedal-input">
         {{#effect.ports.audio.input}}
         <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
             <div class="mod-pedal-input-image"></div>
         </div>
         {{/effect.ports.audio.input}}
-        {{#effect.ports.midi.input}}
-        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-midi-port" mod-port-symbol="{{symbol}}">
-            <div class="mod-pedal-input-image"></div>
-        </div>
-        {{/effect.ports.midi.input}}
-        {{#effect.ports.cv.input}}
-        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-cv-port" mod-port-symbol="{{symbol}}">
-            <div class="mod-pedal-input-image"></div>
-        </div>
-        {{/effect.ports.cv.input}}
     </div>
-
     <div class="mod-pedal-output">
         {{#effect.ports.audio.output}}
         <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
             <div class="mod-pedal-output-image"></div>
         </div>
         {{/effect.ports.audio.output}}
-        {{#effect.ports.midi.output}}
-        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-midi-port" mod-port-symbol="{{symbol}}">
-            <div class="mod-pedal-output-image"></div>
-        </div>
-        {{/effect.ports.midi.output}}
-        {{#effect.ports.cv.output}}
-        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-cv-port" mod-port-symbol="{{symbol}}">
-            <div class="mod-pedal-output-image"></div>
-        </div>
-        {{/effect.ports.cv.output}}
     </div>
 </div>

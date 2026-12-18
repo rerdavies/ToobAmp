@@ -1,0 +1,636 @@
+/* TooB ML Amplifier - MOD GUI
+ * Layout and colours follow the plugin's native lv2c/Cairo X11 UI (645 x 536).
+ */
+
+.toob-ml {
+    position: relative;
+    width: 645px;
+    height: 536px;
+    font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #e8e8e8;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.toob-ml .toob-panel {
+    position: absolute;
+    left: 0; top: 0;
+    width: 645px;
+    height: 536px;
+    background: #1c1c1c;
+    border: 2px solid #5a5a5a;
+    border-radius: 14px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ---------------- control cells ---------------- */
+
+.toob-ml .toob-cell {
+    position: absolute;
+    width: 100px;
+    text-align: center;
+}
+
+.toob-ml .toob-label {
+    display: block;
+    font-size: 10px;
+    line-height: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #b4b4b4;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.toob-ml .toob-knob {
+    width: 60px;
+    height: 60px;
+    margin: 4px auto 0 auto;
+    cursor: ns-resize;
+}
+
+.toob-ml .toob-knob-svg {
+    width: 60px;
+    height: 60px;
+    display: block;
+    overflow: visible;
+}
+
+.toob-ml .toob-knob-ring {
+    fill: none;
+    stroke: #c9c9c9;
+    stroke-width: 9;
+}
+
+/* the slot is punched out of the ring in the panel colour */
+.toob-ml .toob-knob-slot {
+    stroke: #1c1c1c;
+    stroke-width: 10;
+    stroke-linecap: butt;
+}
+
+.toob-ml .toob-knob-pointer {
+    stroke: #cfcfcf;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+
+.toob-ml .toob-value {
+    width: 86px;
+    margin: 8px auto 0 auto;
+    padding-bottom: 3px;
+    font-size: 13px;
+    line-height: 16px;
+    color: #ededed;
+    border-bottom: 1px solid #4a4a4a;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* the number boxes are editable: show the selection, and a text cursor */
+.toob-ml .toob-value {
+    -webkit-user-select: text;
+    user-select: text;
+    cursor: text;
+}
+
+.toob-ml .toob-value::selection {
+    background: #35cc38;
+    color: #000;
+}
+
+/* gain is hidden by the plugin when the selected model has no gain input */
+.toob-ml .toob-gain.toob-hidden {
+    visibility: hidden;
+}
+
+/* ---------------- input level meter ---------------- */
+
+.toob-ml .toob-vu {
+    position: absolute;
+    left: 126px;
+    top: 30px;
+    width: 12px;
+    height: 84px;
+    background: #0a0a0a;
+    border: 1px solid #333;
+    box-sizing: border-box;
+}
+
+.toob-ml .toob-vu-ticks {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        #3a3a3a 0px, #3a3a3a 1px,
+        transparent 1px, transparent 9px);
+}
+
+.toob-ml .toob-vu-bar {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    height: 18%;
+    background: #35cc38;
+}
+
+/* ---------------- model selector ---------------- */
+/* markup and behaviour come from mod-ui's custom-select-path widget,
+   as used by the Ratatouille GUI */
+
+.toob-ml .toob-model {
+    position: absolute;
+    left: 150px;
+    top: 14px;
+    width: 244px;
+    text-align: center;
+}
+
+.toob-ml .toob-model-slot {
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 244px;
+}
+
+.toob-ml .mod-enumerated {
+    position: relative;
+    font-size: 14px;
+    color: #ededed;
+    cursor: pointer;
+}
+
+.toob-ml .mod-enumerated .mod-enumerated-selected {
+    height: 24px;
+    line-height: 22px;
+    padding: 0 22px;
+    box-sizing: border-box;
+    text-align: center;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23b4b4b4' stroke-width='1.6'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+    border: 1px solid #5a5a5a;
+    border-radius: 4px;
+    background-color: #262626;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.toob-ml .mod-enumerated .mod-enumerated-list {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    max-height: 230px;
+    overflow-y: auto;
+    background-color: #0b0b0b;
+    border: 1px solid #3a3a3a;
+    border-radius: 0 0 4px 4px;
+    color: #fff;
+    text-align: left;
+    z-index: 60 !important;
+}
+
+.toob-ml .mod-enumerated .mod-enumerated-list.toob-open {
+    display: block !important;
+}
+
+.toob-ml .mod-enumerated .mod-enumerated-list > div {
+    padding: 3px 9px;
+}
+
+.toob-ml .mod-enumerated .mod-enumerated-list > div:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------------- group boxes ---------------- */
+
+.toob-ml .toob-group {
+    position: absolute;
+    border: 1px solid #5f5f5f;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.toob-ml .toob-group-title {
+    position: absolute;
+    left: 14px;
+    top: -7px;
+    padding: 0 6px;
+    background: #1c1c1c;
+    font-size: 9px;
+    line-height: 12px;
+    letter-spacing: 0.8px;
+    color: #b4b4b4;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* ---------------- frequency response plot ---------------- */
+
+.toob-ml .toob-plot {
+    position: absolute;
+    left: 378px;
+    top: 155px;
+    width: 160px;
+    height: 95px;
+    background: #000;
+    border: 1px solid #2a2a2a;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.toob-ml .toob-plot-grid {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.toob-ml .toob-grid-minor {
+    stroke: #232323;
+    stroke-width: 1;
+}
+
+.toob-ml .toob-grid-major {
+    stroke: #3a3a3a;
+    stroke-width: 1;
+}
+
+/* scales around the plot (the plot is at left 378, top 155, 160 x 95) */
+.toob-ml .toob-plot-freqs,
+.toob-ml .toob-plot-dbs {
+    position: absolute;
+    font-size: 9px;
+    line-height: 11px;
+    color: #a9a9a9;
+    white-space: nowrap;
+}
+
+.toob-ml .toob-plot-freqs {
+    left: 378px;
+    top: 254px;
+    width: 160px;
+    height: 12px;
+}
+
+.toob-ml .toob-plot-freqs span {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+}
+
+.toob-ml .toob-plot-hz {
+    position: absolute;
+    left: 378px;
+    top: 268px;
+    width: 160px;
+    text-align: center;
+    font-size: 9px;
+    line-height: 11px;
+    color: #7d7d7d;
+}
+
+.toob-ml .toob-plot-dbs {
+    left: 545px;
+    top: 155px;
+    width: 26px;
+    height: 95px;
+}
+
+.toob-ml .toob-plot-dbs span {
+    position: absolute;
+    left: 0;
+    transform: translateY(-50%);
+}
+
+.toob-ml .toob-plot-dbs em {
+    position: absolute;
+    left: 0;
+    top: 96px;
+    font-style: normal;
+    color: #7d7d7d;
+}
+
+.toob-ml .toob-plot-curve {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.toob-ml .toob-plot-zero {
+    stroke: #3d3d3d;
+    stroke-width: 1;
+}
+
+.toob-ml .toob-plot-line {
+    fill: none;
+    stroke: #35cc38;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+/* ---------------- on / off switch ---------------- */
+
+.toob-ml .toob-switch {
+    position: absolute;
+    width: 56px;
+    text-align: center;
+}
+
+.toob-ml .toob-pill {
+    position: relative;
+    z-index: 30;
+    width: 46px;
+    height: 24px;
+    margin: 22px auto 0 auto;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.toob-ml .toob-pill-light {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 1px solid #5a5a5a;
+    border-radius: 12px;
+    background: #262626;
+}
+
+.toob-ml .toob-pill-light i {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #8a8a8a;
+}
+
+.toob-ml .toob-pill-light.on {
+    border-color: #35cc38;
+    background: #1d4f1f;
+}
+
+.toob-ml .toob-pill-light.on i {
+    left: 24px;
+    background: #35cc38;
+}
+
+/* ---------------- footer ---------------- */
+
+.toob-ml .toob-footer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 48px;
+    background: #121212;
+    border-top: 1px solid #2e2e2e;
+    box-sizing: border-box;
+}
+
+/* the logo SVG is 256 x 36 with the mark and wordmark in its left half */
+.toob-ml .toob-logo {
+    position: absolute;
+    left: 14px;
+    top: 6px;
+    width: 128px;
+    height: 36px;
+    background: url(/resources/img/ToobMLLogo.svg{{{ns}}}) no-repeat 0 0;
+    background-size: 256px 36px;
+}
+
+.toob-ml .toob-credit {
+    position: absolute;
+    left: 146px;
+    top: 13px;
+    font-size: 14px;
+    line-height: 20px;
+    font-style: italic;
+    color: #b4b4b4;
+    white-space: nowrap;
+}
+
+/* ---------------- audio jacks ---------------- */
+/* mod-ui positions the jack wrappers left and right of the pedal; this centres them */
+
+.toob-ml .mod-pedal-input,
+.toob-ml .mod-pedal-output {
+    top: 242px !important;
+}
+
+/* ---------------- dragging ---------------- */
+/* The handle fills the panel. Only the controls take the mouse; everything else
+   lets the click through to the handle underneath, so the plugin can be moved by
+   its background, labels and group boxes. */
+
+.toob-ml .toob-drag-handle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    cursor: move;
+}
+
+.toob-ml .toob-cell,
+.toob-ml .toob-switch,
+.toob-ml .toob-label,
+.toob-ml .toob-group,
+.toob-ml .toob-group-title,
+.toob-ml .toob-model,
+.toob-ml .toob-plot,
+.toob-ml .toob-plot-freqs,
+.toob-ml .toob-plot-hz,
+.toob-ml .toob-plot-dbs,
+.toob-ml .toob-vu,
+.toob-ml .toob-footer,
+.toob-ml .toob-logo,
+.toob-ml .toob-credit {
+    pointer-events: none;
+}
+
+.toob-ml .toob-knob,
+.toob-ml .toob-value,
+.toob-ml .toob-model-slot,
+.toob-ml .mod-folder-btn {
+    pointer-events: auto;
+}
+
+/* the handle is stacked at the bottom, so every control must sit above it */
+/* mod-ui zooms into a plugin only when the click lands on an element with the class
+   mod-drag-handle, so the handle keeps it. mod-ui gives that class z-index 20, which
+   would cover the controls, so the handle's level is forced back down here. */
+.toob-ml .toob-drag-handle.mod-drag-handle {
+    z-index: 1 !important;
+}
+
+.toob-ml .toob-knob,
+.toob-ml .toob-value {
+    position: relative;
+    z-index: 30;
+}
+
+/* above the knobs, so the open list covers them */
+.toob-ml .toob-model-slot {
+    z-index: 100;
+}
+
+/* ---------------- folder browsing ---------------- */
+/* rows and button are added by script-toob-ml.js, as in the Ratatouille GUI */
+
+.toob-ml .mod-folder-btn {
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    margin-top: -7px;
+    width: 15px;
+    height: 13px;
+    cursor: pointer;
+    z-index: 61;
+    opacity: .85;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='13' viewBox='0 0 15 13'%3E%3Cpath d='M1 11V2.2c0-.4.3-.7.7-.7h3.4l1.3 1.5h6.9c.4 0 .7.3.7.7V11c0 .4-.3.7-.7.7H1.7C1.3 11.7 1 11.4 1 11z' fill='%231c1c1c' stroke='%23c9c9c9' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.toob-ml .mod-folder-btn:hover {
+    opacity: 1;
+}
+
+.toob-ml .mod-enumerated .mod-browser-row {
+    color: #e0e0e0;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* ---------------- presets ---------------- */
+
+.toob-ml .toob-preset {
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 244px;
+    height: 24px;
+    z-index: 100;
+    pointer-events: auto;
+}
+
+.toob-ml .toob-preset-name {
+    height: 24px;
+    line-height: 22px;
+    padding: 0 22px 0 8px;
+    box-sizing: border-box;
+    border: 1px solid #5a5a5a;
+    border-radius: 4px;
+    background: #262626 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23b4b4b4' stroke-width='1.6'/></svg>") no-repeat right 7px center;
+    font-size: 12px;
+    color: #ededed;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+/* the list opens upwards, over the controls */
+.toob-ml .toob-preset-list {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 26px;
+    width: 100%;
+    max-height: 230px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    border: 1px solid #5a5a5a;
+    border-radius: 4px;
+    background: #262626;
+    z-index: 100;
+}
+
+.toob-ml .toob-preset-list.toob-open {
+    display: block !important;
+}
+
+.toob-ml .toob-preset-item {
+    padding: 0 8px;
+    height: 24px;
+    line-height: 24px;
+    font-size: 14px;
+    color: #e0e0e0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.toob-ml .toob-preset-item:hover {
+    background: #3a3a3a;
+}
+
+.toob-ml .toob-preset-item.selected {
+    color: #35cc38;
+}
+
+.toob-ml .toob-preset-group {
+    position: absolute;
+    left: 150px;
+    top: 76px;
+    width: 244px;
+    text-align: center;
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* the model field and the preset field are the same box: same height, border, font */
+.toob-ml .mod-enumerated .mod-enumerated-selected,
+.toob-ml .toob-preset-name {
+    box-sizing: border-box !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    line-height: 22px !important;
+    font-size: 14px !important;
+    border: 1px solid #5a5a5a !important;
+    border-radius: 4px !important;
+}
+
+/* save symbol, inside the preset box on the left */
+.toob-ml .toob-preset-save {
+    display: none;
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><path d='M1.5 1.5h9l2 2v9h-11z' fill='none' stroke='%23c9c9c9' stroke-width='1.2' stroke-linejoin='round'/><rect x='3.5' y='1.5' width='6' height='3.5' fill='%23c9c9c9'/><rect x='3.5' y='8' width='7' height='4.5' fill='none' stroke='%23c9c9c9' stroke-width='1.1'/></svg>") no-repeat center;
+    opacity: .8;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.toob-ml .toob-preset-save:hover {
+    opacity: 1;
+}
+
+.toob-ml .toob-preset-name {
+    padding-left: 24px;
+    text-align: center;
+}
+
+.toob-ml .toob-preset-save.toob-visible {
+    display: block;
+}

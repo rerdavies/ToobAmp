@@ -11,6 +11,7 @@
 @prefix idpy:  <http://harrisonconsoles.com/lv2/inlinedisplay#> .
 @prefix foaf:  <http://xmlns.com/foaf/0.1/> .
 @prefix mod:   <http://moddevices.com/ns/mod#> .
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
 @prefix param:   <http://lv2plug.in/ns/ext/parameters#> .
 @prefix work:  <http://lv2plug.in/ns/ext/worker#> .
 @prefix pg:      <http://lv2plug.in/ns/ext/port-groups#> .
@@ -153,8 +154,45 @@ should use the monophonic version of this effect.
                 lv2:index 8 ;
                 lv2:symbol "outr" ;
                 lv2:name "OutR"
-        ]
-        .
+        ] ;
+
+    modgui:gui [
+        modgui:resourcesDirectory <modgui> ;
+        modgui:iconTemplate <modgui/icon-toob-flanger-stereo.html> ;
+        modgui:stylesheet <modgui/stylesheet-toob-flanger-stereo.css> ;
+        modgui:screenshot <modgui/screenshot-toob-flanger-stereo.png> ;
+        modgui:thumbnail <modgui/thumbnail-toob-flanger-stereo.png> ;
+        modgui:javascript <modgui/script-toob-flanger-stereo.js> ;
+        modgui:brand "TooB" ;
+        modgui:label "Flanger (Stereo)" ;
+        modgui:model "mod-pedal-toob-flanger-stereo" ;
+        modgui:port
+        [
+            lv2:index 0 ;
+            lv2:symbol "manual" ;
+            lv2:name "Manual" ;
+        ] ,
+        [
+            lv2:index 1 ;
+            lv2:symbol "depth" ;
+            lv2:name "Depth" ;
+        ] ,
+        [
+            lv2:index 2 ;
+            lv2:symbol "rate" ;
+            lv2:name "Rate" ;
+        ] ,
+        [
+            lv2:index 4 ;
+            lv2:symbol "res" ;
+            lv2:name "Res" ;
+        ] ,
+        [
+            lv2:index 5 ;
+            lv2:symbol "dryWet" ;
+            lv2:name "Dry/Wet" ;
+        ] ;
+    ] .
 
 <http://two-play.com/plugins/toob-flanger-stereo-ui> 
         a  uiext:X11UI ;

@@ -1,0 +1,234 @@
+<div class="toob-parametric-eq-stereo">
+
+    <div class="toob-panel">
+
+        <!-- mod-ui drags the plugin by this element, and zooms into the plugin when it is clicked.
+             Both need the class mod-drag-handle; the controls sit above it. -->
+        <div mod-role="drag-handle" class="mod-drag-handle toob-drag-handle"></div>
+
+        <div class="toob-frame" style="left:118px; top:132px; width:116px; height:260px;"><span class="toob-frame-title">Lo Shelf</span></div>
+        <div class="toob-frame" style="left:240px; top:132px; width:216px; height:260px;"><span class="toob-frame-title">Low Mid</span></div>
+        <div class="toob-frame" style="left:462px; top:132px; width:216px; height:260px;"><span class="toob-frame-title">High Mid</span></div>
+        <div class="toob-frame" style="left:684px; top:132px; width:116px; height:260px;"><span class="toob-frame-title">Hi Shelf</span></div>
+
+        <div class="toob-plot-cell" style="left:20px; top:22px; width:678px; height:100px;">
+            <canvas class="toob-plot" toob-role="response" width="1356" height="200"></canvas>
+        </div>
+
+        <div class="toob-cell" style="left:12px; top:132px;">
+            <span class="toob-label">LO CUT</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="loCut"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="loCut"></div>
+        </div>
+
+        <div class="toob-cell" style="left:12px; top:244px;">
+            <span class="toob-label">HI CUT</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="hiCut"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="hiCut"></div>
+        </div>
+
+        <div class="toob-cell" style="left:126px; top:160px;">
+            <span class="toob-label">LEVEL</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="lfLevel"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="lfLevel"></div>
+        </div>
+
+        <div class="toob-cell" style="left:126px; top:272px;">
+            <span class="toob-label">FREQ</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="lfC"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="lfC"></div>
+        </div>
+
+        <div class="toob-cell" style="left:248px; top:160px;">
+            <span class="toob-label">LEVEL</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="lmfLevel"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="lmfLevel"></div>
+        </div>
+
+        <div class="toob-cell" style="left:348px; top:160px;">
+            <span class="toob-label">FREQ</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="lmfC"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="lmfC"></div>
+        </div>
+
+        <div class="toob-cell" style="left:248px; top:272px;">
+            <span class="toob-label">Q</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="lmfQ"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="lmfQ"></div>
+        </div>
+
+        <div class="toob-cell" style="left:470px; top:160px;">
+            <span class="toob-label">LEVEL</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="hmfLevel"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="hmfLevel"></div>
+        </div>
+
+        <div class="toob-cell" style="left:570px; top:160px;">
+            <span class="toob-label">FREQ</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="hmfC"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="hmfC"></div>
+        </div>
+
+        <div class="toob-cell" style="left:470px; top:272px;">
+            <span class="toob-label">Q</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="hmfQ"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="hmfQ"></div>
+        </div>
+
+        <div class="toob-cell" style="left:692px; top:160px;">
+            <span class="toob-label">LEVEL</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="hfLevel"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="hfLevel"></div>
+        </div>
+
+        <div class="toob-cell" style="left:692px; top:272px;">
+            <span class="toob-label">FREQ</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="hfC"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="hfC"></div>
+        </div>
+
+        <div class="toob-cell" style="left:806px; top:132px;">
+            <span class="toob-label">GAIN</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="gain"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="gain"></div>
+        </div>
+
+        <!-- on / off: mod-ui's own bypass control. Its light gets the class "on" while
+             the plugin is active and "off" while it is bypassed. -->
+        <div class="toob-switch" style="left:778px; top:14px;">
+            <span class="toob-label">ON/OFF</span>
+            <div class="toob-pill" mod-role="bypass" title="On / off">
+                <div class="toob-pill-light" mod-role="bypass-light"><i></i></div>
+            </div>
+        </div>
+
+        <!-- presets: mod-ui lists the plugin's presets in effect.presets. Picking one fires a
+             change event on the mod-role="presets" element whose value is the preset URI. -->
+        <div class="toob-preset-group">
+            <span class="toob-label">PRESET</span>
+            <div class="toob-preset" mod-role="presets">
+                <div class="toob-preset-name" toob-role="preset-name">Presets</div>
+                <div class="toob-preset-save" toob-role="preset-save" title="Save preset"></div>
+                <div class="toob-preset-list" toob-role="preset-list">
+                    {{#effect.presets}}
+                    <div class="toob-preset-item" mod-role="enumeration-option" mod-uri="{{uri}}" mod-path="{{path}}">{{label}}</div>
+                    {{/effect.presets}}
+                </div>
+            </div>
+        </div>
+
+        <!-- footer -->
+        <div class="toob-footer">
+            <div class="toob-mark"></div>
+            <span class="toob-title">TooB Parametric EQ (Stereo)</span>
+            <span class="toob-credit">made by Robin Davies</span>
+        </div>
+
+    </div>
+
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>

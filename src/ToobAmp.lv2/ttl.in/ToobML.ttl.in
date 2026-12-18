@@ -28,6 +28,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix toobml: <http://two-play.com/plugins/toob-ml#> .
 @prefix mod: <http://moddevices.com/ns/mod#>.
+@prefix modgui: <http://moddevices.com/ns/modgui#> .
 
 
 toobml:modelFile
@@ -537,3 +538,75 @@ and uses model files from the GuitarML Neural Pi project (https://github.com/Gui
     ]
     .
 
+
+
+# ---------------------------------------------------------------------------
+# MOD GUI (mod-ui / pi-Stomp). The native lv2c X11 UI declared above is used by
+# PiPedal and by X11 hosts; mod-ui is a web UI and needs this HTML GUI instead.
+# ---------------------------------------------------------------------------
+
+<http://two-play.com/plugins/toob-ml>
+    modgui:gui [
+        modgui:resourcesDirectory <modgui> ;
+        modgui:iconTemplate <modgui/icon-toob-ml.html> ;
+        modgui:stylesheet <modgui/stylesheet-toob-ml.css> ;
+        modgui:screenshot <modgui/screenshot-toob-ml.png> ;
+        modgui:thumbnail <modgui/thumbnail-toob-ml.png> ;
+        modgui:javascript <modgui/script-toob-ml.js> ;
+        modgui:brand "TooB" ;
+        modgui:label "ML Amplifier" ;
+        modgui:model "mod-pedal-toob-ml" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "trimOut" ;
+        ] ,
+        [
+            lv2:symbol "gainEnable" ;
+        ] ;
+        modgui:port
+        [
+            lv2:index 0 ;
+            lv2:symbol "trim" ;
+            lv2:name "Trim" ;
+        ] ,
+        [
+            lv2:index 1 ;
+            lv2:symbol "gain" ;
+            lv2:name "Gain" ;
+        ] ,
+        [
+            lv2:index 2 ;
+            lv2:symbol "master" ;
+            lv2:name "Master" ;
+        ] ,
+        [
+            lv2:index 3 ;
+            lv2:symbol "bass" ;
+            lv2:name "Bass" ;
+        ] ,
+        [
+            lv2:index 4 ;
+            lv2:symbol "mid" ;
+            lv2:name "Mid" ;
+        ] ,
+        [
+            lv2:index 5 ;
+            lv2:symbol "treble" ;
+            lv2:name "Treble" ;
+        ] ,
+        [
+            lv2:index 6 ;
+            lv2:symbol "sag" ;
+            lv2:name "Sag Out" ;
+        ] ,
+        [
+            lv2:index 7 ;
+            lv2:symbol "sagd" ;
+            lv2:name "Sag Feedback" ;
+        ] ,
+        [
+            lv2:index 8 ;
+            lv2:symbol "sagf" ;
+            lv2:name "SagF" ;
+        ] ;
+    ] .

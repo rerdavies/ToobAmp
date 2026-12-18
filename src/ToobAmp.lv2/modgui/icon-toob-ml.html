@@ -1,0 +1,226 @@
+<div class="toob-ml">
+
+    <div class="toob-panel">
+
+        <!-- mod-ui drags the plugin by this element; the controls sit above it -->
+        <div mod-role="drag-handle" class="mod-drag-handle toob-drag-handle"></div>
+
+        <!-- ---------- top row ---------- -->
+        <div class="toob-cell" style="left:14px; top:14px;">
+            <span class="toob-label">TRIM</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="trim"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="trim"></div>
+        </div>
+
+        <!-- input level meter (driven by the trimOut output port) -->
+        <div class="toob-vu">
+            <div class="toob-vu-ticks"></div>
+            <div class="toob-vu-bar" id="toob-ml-vu"></div>
+        </div>
+
+        <!-- presets: mod-ui lists the plugin's presets in effect.presets. Picking one fires a
+             change event on the mod-role="presets" element whose value is the preset URI. -->
+        <div class="toob-preset-group">
+            <span class="toob-label">PRESET</span>
+            <div class="toob-preset" mod-role="presets">
+                <div class="toob-preset-name" toob-role="preset-name">Presets</div>
+                <div class="toob-preset-save" toob-role="preset-save" title="Save preset"></div>
+                <div class="toob-preset-list" toob-role="preset-list">
+                    {{#effect.presets}}
+                    <div class="toob-preset-item" mod-role="enumeration-option" mod-uri="{{uri}}" mod-path="{{path}}">{{label}}</div>
+                    {{/effect.presets}}
+                </div>
+            </div>
+        </div>
+
+        <!-- model file browser: same markup as the Ratatouille GUI, so mod-ui and
+             the pi-Stomp display both list user files of the declared types -->
+        <div class="toob-model">
+            <span class="toob-label">MODEL</span>
+            {{#effect.parameters.0}}
+            {{#path}}
+            <div class="mod-enumerated-group toob-model-slot">
+                <div class="mod-enumerated toob-model-select" mod-role="input-parameter"
+                     mod-parameter-uri="{{uri}}" mod-widget="custom-select-path">
+                    <div mod-role="input-parameter-value" mod-parameter-uri="{{uri}}"
+                         class="mod-enumerated-selected" toob-role="model">
+                        None
+                    </div>
+                    <div class="mod-enumerated-list">
+                        {{#files}}
+                        <div mod-role="enumeration-option" mod-parameter-value="{{fullname}}">{{basename}}</div>
+                        {{/files}}
+                    </div>
+                </div>
+            </div>
+            {{/path}}
+            {{/effect.parameters.0}}
+        </div>
+
+<div class="toob-cell toob-gain" style="left:390px; top:14px;">
+            <span class="toob-label">GAIN</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="gain"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="gain"></div>
+        </div>
+
+        <div class="toob-cell" style="left:494px; top:14px;">
+            <span class="toob-label">MASTER</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="master"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="master"></div>
+        </div>
+
+        <!-- ---------- EQ group ---------- -->
+        <div class="toob-group" style="left:80px; top:142px; width:502px; height:146px;">
+            <span class="toob-group-title">EQ</span>
+        </div>
+
+        <div class="toob-cell" style="left:92px; top:152px;">
+            <span class="toob-label">BASS</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="bass"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="bass"></div>
+        </div>
+
+        <div class="toob-cell" style="left:188px; top:152px;">
+            <span class="toob-label">MID</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="mid"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="mid"></div>
+        </div>
+
+        <div class="toob-cell" style="left:284px; top:152px;">
+            <span class="toob-label">TREBLE</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="treble"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="treble"></div>
+        </div>
+
+        <!-- scales of the response plot: frequency (log) below, dB at the side -->
+        <div class="toob-plot-freqs"><span style="left:1px; transform:none">30</span><span style="left:29.8px">100</span><span style="left:56.1px">300</span><span style="left:84.9px">1k</span><span style="left:111.2px">3k</span><span style="left:140.1px">10k</span><span style="left:156.7px">20k</span></div>
+        <div class="toob-plot-hz">Hz</div>
+        <div class="toob-plot-dbs"><span style="top:1px">+20</span><span style="top:47px">0 dB</span><span style="top:93px">-20</span></div>
+
+        <div class="toob-plot">
+            <svg class="toob-plot-grid" viewBox="0 0 158 93" preserveAspectRatio="none"><line x1="0.0" y1="0" x2="0.0" y2="93" class="toob-grid-minor"/><line x1="6.9" y1="0" x2="6.9" y2="93" class="toob-grid-minor"/><line x1="12.2" y1="0" x2="12.2" y2="93" class="toob-grid-minor"/><line x1="16.6" y1="0" x2="16.6" y2="93" class="toob-grid-minor"/><line x1="20.3" y1="0" x2="20.3" y2="93" class="toob-grid-minor"/><line x1="23.5" y1="0" x2="23.5" y2="93" class="toob-grid-minor"/><line x1="26.3" y1="0" x2="26.3" y2="93" class="toob-grid-minor"/><line x1="45.4" y1="0" x2="45.4" y2="93" class="toob-grid-minor"/><line x1="55.1" y1="0" x2="55.1" y2="93" class="toob-grid-minor"/><line x1="62.0" y1="0" x2="62.0" y2="93" class="toob-grid-minor"/><line x1="67.4" y1="0" x2="67.4" y2="93" class="toob-grid-minor"/><line x1="71.7" y1="0" x2="71.7" y2="93" class="toob-grid-minor"/><line x1="75.4" y1="0" x2="75.4" y2="93" class="toob-grid-minor"/><line x1="78.6" y1="0" x2="78.6" y2="93" class="toob-grid-minor"/><line x1="81.4" y1="0" x2="81.4" y2="93" class="toob-grid-minor"/><line x1="100.5" y1="0" x2="100.5" y2="93" class="toob-grid-minor"/><line x1="110.2" y1="0" x2="110.2" y2="93" class="toob-grid-minor"/><line x1="117.1" y1="0" x2="117.1" y2="93" class="toob-grid-minor"/><line x1="122.5" y1="0" x2="122.5" y2="93" class="toob-grid-minor"/><line x1="126.8" y1="0" x2="126.8" y2="93" class="toob-grid-minor"/><line x1="130.5" y1="0" x2="130.5" y2="93" class="toob-grid-minor"/><line x1="133.7" y1="0" x2="133.7" y2="93" class="toob-grid-minor"/><line x1="136.5" y1="0" x2="136.5" y2="93" class="toob-grid-minor"/><line x1="155.7" y1="0" x2="155.7" y2="93" class="toob-grid-minor"/><line x1="28.8" y1="0" x2="28.8" y2="93" class="toob-grid-major"/><line x1="83.9" y1="0" x2="83.9" y2="93" class="toob-grid-major"/><line x1="139.1" y1="0" x2="139.1" y2="93" class="toob-grid-major"/><line x1="0" y1="23.25" x2="158" y2="23.25" class="toob-grid-minor"/><line x1="0" y1="69.75" x2="158" y2="69.75" class="toob-grid-minor"/></svg>
+            <svg class="toob-plot-curve" viewBox="0 0 158 93" preserveAspectRatio="none">
+                <line x1="0" y1="46.5" x2="158" y2="46.5" class="toob-plot-zero"/>
+                <polyline points="0,46.5 158,46.5" class="toob-plot-line"/>
+            </svg>
+        </div>
+
+        <!-- ---------- transformer sag group ---------- -->
+        <div class="toob-group" style="left:170px; top:312px; width:302px; height:148px;">
+            <span class="toob-group-title">TRANSFORMER SAG</span>
+        </div>
+
+        <div class="toob-cell" style="left:178px; top:322px;">
+            <span class="toob-label">SAG OUT</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="sag"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="sag"></div>
+        </div>
+
+        <div class="toob-cell" style="left:274px; top:322px;">
+            <span class="toob-label">SAG FEEDBACK</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="sagd"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="sagd"></div>
+        </div>
+
+        <div class="toob-cell" style="left:370px; top:322px;">
+            <span class="toob-label">SAGF</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="sagf"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="sagf"></div>
+        </div>
+
+        <!-- on / off: mod-ui's own bypass control. Its light gets the class "on" while
+             the plugin is active and "off" while it is bypassed. -->
+        <div class="toob-switch" style="left:586px; top:14px;">
+            <span class="toob-label">ON/OFF</span>
+            <div class="toob-pill" mod-role="bypass" title="On / off">
+                <div class="toob-pill-light" mod-role="bypass-light"><i></i></div>
+            </div>
+        </div>
+
+        <!-- ---------- footer ---------- -->
+        <div class="toob-footer">
+            <div class="toob-logo"></div>
+            <span class="toob-credit">made by Robin Davies</span>
+        </div>
+
+
+    </div>
+
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>

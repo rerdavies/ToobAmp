@@ -164,6 +164,9 @@ void SpectrumAnalyzer::WriteSpectrum()
 {
     if (!enabled)
         return;
+    WriteValues();
+    if (enabledCount == 0)      // only a MOD GUI is listening: it cannot read the SVG paths
+        return;
     lv2_atom_forge_frame_time(&forge, 0);
 
     LV2_Atom_Forge_Frame objectFrame;
@@ -184,11 +187,28 @@ void SpectrumAnalyzer::WriteSpectrum()
     lv2_atom_forge_pop(&forge, &objectFrame);
 }
 
-void SpectrumAnalyzer::OnSvgPathReady(const std::string &svgPath, const std::string &svgHoldPath)
+// mod-host does not forward a tuple to mod-ui, but it does forward a vector of floats.
+void SpectrumAnalyzer::WriteValues()
+{
+    if (!valuesEnabled || this->pValues == nullptr || this->pValues->empty())
+        return;
+    lv2_atom_forge_frame_time(&forge, 0);
+
+    LV2_Atom_Forge_Frame objectFrame;
+    lv2_atom_forge_object(&forge, &objectFrame, 0, urids.patch__Set);
+    lv2_atom_forge_key(&forge, urids.patch__property);
+    lv2_atom_forge_urid(&forge, urids.patchProperty__spectrumValues);
+    lv2_atom_forge_key(&forge, urids.patch__value);
+    lv2_atom_forge_vector(&forge, sizeof(float), urids.atom__float, (uint32_t)this->pValues->size(), this->pValues->data());
+    lv2_atom_forge_pop(&forge, &objectFrame);
+}
+
+void SpectrumAnalyzer::OnSvgPathReady(const std::string &svgPath, const std::string &svgHoldPath, const std::vector<float> &values)
 {
     this->svgPathReady = true;
     this->pSvgPath = &svgPath;
     this->pSvgHoldPath = &svgHoldPath;
+    this->pValues = &values;
 }
 
 void SpectrumAnalyzer::HandleEvent(LV2_Atom_Event *event)
@@ -251,12 +271,23 @@ void SpectrumAnalyzer::OnPatchSet(LV2_URID propertyUrid, const LV2_Atom*value)
 		} else {
 			--enabledCount;
 		}
-		bool enabled = enabledCount != 0;
-		if (enabled != this->enabled)
-		{
-			this->enabled = enabled;
-			fftWorker.SetEnabled(enabled);
-		}
+		UpdateEnabled();
+	}
+	else if (propertyUrid == urids.patchProperty__spectrumTextEnable)
+	{
+		LV2_Atom_Bool *pVal = (LV2_Atom_Bool*)value;
+		valuesEnabled = pVal->body != 0;
+		UpdateEnabled();
+	}
+}
+
+void SpectrumAnalyzer::UpdateEnabled()
+{
+	bool enabled = enabledCount != 0 || valuesEnabled;
+	if (enabled != this->enabled)
+	{
+		this->enabled = enabled;
+		fftWorker.SetEnabled(enabled);
 	}
 }
 
@@ -565,6 +596,15 @@ void SpectrumAnalyzer::FftWorker::BackgroundTask::CalculateSvgPaths(size_t block
 
 	this->svgPath = FftToSvg(binnedValues);
 	this->svgHoldPath = FftToSvg(binnedHoldValues);
+
+	// the same heights the SVG paths use: 0 at the top of the plot, 1000 at the bottom
+	this->values.resize(2*SPECTRUM_POINTS);
+	const float heightPerDb = -1000.0f/dbScale;
+	for (size_t i = 0; i < (size_t)SPECTRUM_POINTS; ++i)
+	{
+		this->values[i] = std::min(1100.0f, std::max(-100.0f, std::round((binnedValues[i]+dbLevel)*heightPerDb)));
+		this->values[SPECTRUM_POINTS+i] = std::min(1100.0f, std::max(-100.0f, std::round((binnedHoldValues[i]+dbLevel)*heightPerDb)));
+	}
 }
 std::string SpectrumAnalyzer::FftWorker::BackgroundTask::FftToSvg(std::vector<float>& binnedValues)
 {
