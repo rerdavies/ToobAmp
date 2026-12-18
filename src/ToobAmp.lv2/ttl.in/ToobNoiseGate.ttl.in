@@ -253,6 +253,13 @@ like guitar.
         modgui:brand "TooB" ;
         modgui:label "Noise Gate" ;
         modgui:model "mod-pedal-toob-noise-gate" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "trigger_led" ;
+        ],
+        [
+            lv2:symbol "gate_level" ;
+        ] ;
         modgui:port
         [
             lv2:index 0 ;

@@ -319,6 +319,13 @@ The GateT control provides a noise gate. Set to minimum value to disable.
         modgui:brand "TooB" ;
         modgui:label "Input" ;
         modgui:model "mod-pedal-toob-input-stage" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "trimOut" ;
+        ],
+        [
+            lv2:symbol "gate_out" ;
+        ] ;
         modgui:port
         [
             lv2:index 0 ;

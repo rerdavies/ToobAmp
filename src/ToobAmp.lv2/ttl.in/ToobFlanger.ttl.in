@@ -169,6 +169,10 @@ Emulation of a Boss BF-2 Flanger, based on circuit analysis and simulation of th
         modgui:brand "TooB" ;
         modgui:label "Flanger" ;
         modgui:model "mod-pedal-toob-flanger" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "lfo" ;
+        ] ;
         modgui:port
         [
             lv2:index 0 ;

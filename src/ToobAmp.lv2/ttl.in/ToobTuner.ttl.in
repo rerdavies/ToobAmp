@@ -173,6 +173,10 @@ TooB Tuner is a chromatic guitar tuner.
         modgui:brand "TooB" ;
         modgui:label "Tuner" ;
         modgui:model "mod-pedal-toob-tuner" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "FREQ" ;
+        ] ;
         modgui:port
         [
             lv2:index 1 ;

@@ -558,6 +558,10 @@ toobcrs:ui
         modgui:brand "TooB" ;
         modgui:label "Conv Reverb" ;
         modgui:model "mod-pedal-toob-convolution-reverb-stereo" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "loading_state" ;
+        ] ;
         modgui:port
         [
             lv2:index 2 ;

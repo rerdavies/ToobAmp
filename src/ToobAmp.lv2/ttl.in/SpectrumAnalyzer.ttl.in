@@ -41,6 +41,18 @@
         rdfs:label "frequencyResponseVector" ;
         rdfs:range atom:Bool .
 
+<http://two-play.com/plugins/toob#spectrumTextEnable>
+        a lv2:Parameter ;
+        rdfs:label "spectrumTextEnable" ;
+        rdfs:comment "Set by a MOD GUI: turns the analyzer on and sends the trace as spectrumValues." ;
+        rdfs:range atom:Bool .
+
+<http://two-play.com/plugins/toob#spectrumValues>
+        a lv2:Parameter ;
+        rdfs:label "spectrumValues" ;
+        rdfs:comment "Plot heights (0 top, 1000 bottom): 200 of the trace, then 200 of the hold line." ;
+        rdfs:range atom:Vector .
+
 
 <http://two-play.com/plugins/toob-spectrum>
         a lv2:Plugin ,
@@ -53,6 +65,9 @@
 
         pipedal_patch:readable 
                 <http://two-play.com/plugins/toob#spectrumResponseVector>;
+
+        patch:writable <http://two-play.com/plugins/toob#spectrumTextEnable> ;
+        patch:readable <http://two-play.com/plugins/toob#spectrumValues> ;
 
         doap:license <https://rerdavies.github.io/pipedal/LicenseToobAmp> ;
         doap:maintainer <http://two-play.com/rerdavies#me> ;

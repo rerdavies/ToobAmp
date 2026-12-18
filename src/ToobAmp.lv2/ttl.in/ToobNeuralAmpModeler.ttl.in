@@ -620,6 +620,19 @@ toobNam:ui
         modgui:brand "TooB" ;
         modgui:label "NAM" ;
         modgui:model "mod-pedal-toob-nam" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "inputGainOut" ;
+        ],
+        [
+            lv2:symbol "gateOut" ;
+        ],
+        [
+            lv2:symbol "modelType" ;
+        ],
+        [
+            lv2:symbol "currentModelWeight" ;
+        ] ;
         modgui:port
         [
             lv2:index 0 ;

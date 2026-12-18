@@ -318,6 +318,16 @@ folder artwork files that have a .jpg file extension.
         modgui:brand "TooB" ;
         modgui:label "File Player" ;
         modgui:model "mod-pedal-toob-player" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "state" ;
+        ],
+        [
+            lv2:symbol "position" ;
+        ],
+        [
+            lv2:symbol "duration" ;
+        ] ;
         modgui:port
         [
             lv2:index 6 ;

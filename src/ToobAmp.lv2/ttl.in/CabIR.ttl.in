@@ -455,6 +455,10 @@ cabir:ui
         modgui:brand "TooB" ;
         modgui:label "Cab IR" ;
         modgui:model "mod-pedal-toob-cab-ir" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "loading_state" ;
+        ] ;
         modgui:port
         [
             lv2:index 0 ;

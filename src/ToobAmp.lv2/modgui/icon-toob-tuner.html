@@ -6,18 +6,18 @@
              Both need the class mod-drag-handle; the controls sit above it. -->
         <div mod-role="drag-handle" class="mod-drag-handle toob-drag-handle"></div>
 
-        <div class="toob-plot-cell" style="left:20px; top:22px; width:384px; height:98px;">
-            <canvas class="toob-plot" toob-role="tuner" width="768" height="196"></canvas>
+        <div class="toob-plot-cell" style="left:12px; top:14px; width:552px; height:196px;">
+            <canvas class="toob-plot" toob-role="tuner" width="1104" height="392"></canvas>
         </div>
 
-        <div class="toob-cell" style="left:412px; top:14px;">
+        <div class="toob-cell" style="left:12px; top:224px;">
             <span class="toob-label">MUTE</span>
             <div class="toob-sw" mod-role="input-control-port" mod-port-symbol="MUTE" mod-widget="switch">
                 <i></i>
             </div>
         </div>
 
-        <div class="toob-cell" style="left:512px; top:14px;">
+        <div class="toob-cell" style="left:112px; top:224px;">
             <span class="toob-label">REF FREQ</span>
             <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="REFFREQ"
                  mod-widget="film" mod-widget-rotation="270">
@@ -30,7 +30,7 @@
             <div class="toob-value" mod-role="input-control-value" mod-port-symbol="REFFREQ"></div>
         </div>
 
-        <div class="toob-cell" style="left:612px; top:14px;">
+        <div class="toob-cell" style="left:212px; top:224px;">
             <span class="toob-label">THRESHOLD</span>
             <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="THRESHOLD"
                  mod-widget="film" mod-widget-rotation="270">
@@ -43,9 +43,19 @@
             <div class="toob-value" mod-role="input-control-value" mod-port-symbol="THRESHOLD"></div>
         </div>
 
+        <!-- which display the tuner shows; the choice is kept per browser -->
+        <div class="toob-cell" style="left:312px; top:224px;">
+            <span class="toob-label">DISPLAY</span>
+            <div class="toob-disp">
+                <span class="toob-disp-btn" toob-role="display-prev">&#9664;</span>
+                <span class="toob-disp-name" toob-role="display-name">Needle</span>
+                <span class="toob-disp-btn" toob-role="display-next">&#9654;</span>
+            </div>
+        </div>
+
         <!-- on / off: mod-ui's own bypass control. Its light gets the class "on" while
              the plugin is active and "off" while it is bypassed. -->
-        <div class="toob-switch" style="left:768px; top:14px;">
+        <div class="toob-switch" style="left:468px; top:224px;">
             <span class="toob-label">ON/OFF</span>
             <div class="toob-pill" mod-role="bypass" title="On / off">
                 <div class="toob-pill-light" mod-role="bypass-light"><i></i></div>

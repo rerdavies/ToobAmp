@@ -4,8 +4,8 @@
 
 .toob-tuner {
     position: relative;
-    width: 880px;
-    height: 196px;
+    width: 576px;
+    height: 406px;
     font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
     color: #e8e8e8;
     -webkit-user-select: none;
@@ -15,8 +15,8 @@
 .toob-tuner .toob-panel {
     position: absolute;
     left: 0; top: 0;
-    width: 880px;
-    height: 196px;
+    width: 576px;
+    height: 406px;
     background: #1c1c1c;
     border: 2px solid #5a5a5a;
     border-radius: 14px;
@@ -364,8 +364,8 @@
 
 .toob-tuner .toob-preset-group {
     position: absolute;
-    left: 728px;
-    top: 60px;
+    left: 428px;
+    top: 270px;
     width: 136px;
     text-align: center;
     z-index: 100;
@@ -516,11 +516,11 @@
 /* ---------------- audio jacks ---------------- */
 
 .toob-tuner .mod-pedal-input {
-    top: 72px !important;
+    top: 177px !important;
 }
 
 .toob-tuner .mod-pedal-output {
-    top: 72px !important;
+    top: 177px !important;
 }
 
 /* ---------------- dragging ---------------- */
@@ -590,4 +590,40 @@
     font-size: 14px !important;
     border: 1px solid #5a5a5a !important;
     border-radius: 4px !important;
+}
+
+/* the display selector: previous / name / next */
+.toob-tuner .toob-disp {
+    position: absolute;
+    z-index: 30;
+    pointer-events: auto;
+    left: 6px;
+    top: 24px;
+    width: 88px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #3a3a3a;
+    border: 1px solid #4d4d4d;
+    border-radius: 4px;
+    color: #d0d0d0;
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11px;
+    user-select: none;
+}
+.toob-tuner .toob-disp-btn {
+    width: 20px;
+    text-align: center;
+    font-size: 9px;
+    color: #b4b4b4;
+    cursor: pointer;
+    line-height: 28px;
+}
+.toob-tuner .toob-disp-btn:hover { color: #fff; }
+.toob-tuner .toob-disp-name {
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
 }

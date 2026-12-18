@@ -278,6 +278,19 @@ Record the plugin's audio input signal to a monophonic file. See also: TooB Reco
         modgui:brand "TooB" ;
         modgui:label "Record Input" ;
         modgui:model "mod-pedal-toob-record-mono" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "record_led" ;
+        ],
+        [
+            lv2:symbol "play_led" ;
+        ],
+        [
+            lv2:symbol "record_time" ;
+        ],
+        [
+            lv2:symbol "level_vu" ;
+        ] ;
         modgui:port
         [
             lv2:index 0 ;

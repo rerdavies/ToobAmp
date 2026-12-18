@@ -4,8 +4,8 @@
 
 .toob-spectrum {
     position: relative;
-    width: 580px;
-    height: 308px;
+    width: 576px;
+    height: 406px;
     font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
     color: #e8e8e8;
     -webkit-user-select: none;
@@ -15,8 +15,8 @@
 .toob-spectrum .toob-panel {
     position: absolute;
     left: 0; top: 0;
-    width: 580px;
-    height: 308px;
+    width: 576px;
+    height: 406px;
     background: #1c1c1c;
     border: 2px solid #5a5a5a;
     border-radius: 14px;
@@ -365,7 +365,7 @@
 .toob-spectrum .toob-preset-group {
     position: absolute;
     left: 428px;
-    top: 60px;
+    top: 270px;
     width: 136px;
     text-align: center;
     z-index: 100;
@@ -516,11 +516,11 @@
 /* ---------------- audio jacks ---------------- */
 
 .toob-spectrum .mod-pedal-input {
-    top: 128px !important;
+    top: 177px !important;
 }
 
 .toob-spectrum .mod-pedal-output {
-    top: 128px !important;
+    top: 177px !important;
 }
 
 /* ---------------- dragging ---------------- */

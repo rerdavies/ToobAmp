@@ -262,6 +262,10 @@ preserve dynamics in the input signal that compression would have removed, while
         modgui:brand "TooB" ;
         modgui:label "Compressor" ;
         modgui:model "mod-pedal-toob-digital-compressor" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "compressorEnvelope" ;
+        ] ;
         modgui:port
         [
             lv2:index 1 ;

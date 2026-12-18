@@ -79,6 +79,7 @@ namespace toob {
 		bool svgPathReady = false;
 		const std::string *pSvgPath = nullptr;
 		const std::string *pSvgHoldPath = nullptr;
+		const std::vector<float> *pValues = nullptr;
 
 
 		class FftWorker: public WorkerAction
@@ -166,7 +167,7 @@ namespace toob {
 			}
 			void OnResponse()
 			{
-				pThis->OnSvgPathReady(this->backgroundTask.svgPath,this->backgroundTask.svgHoldPath);
+				pThis->OnSvgPathReady(this->backgroundTask.svgPath,this->backgroundTask.svgHoldPath,this->backgroundTask.values);
 			}
 
 		private:
@@ -205,6 +206,7 @@ namespace toob {
 			public:
 				std::string svgPath;
 				std::string svgHoldPath;
+				std::vector<float> values;   // plot heights of the trace, then of the hold line
 			public:
 				void Initialize(FftWorker* fftWorker);
 				// convenient way to make sure we don't accidentally share state with audio thread.
@@ -226,8 +228,9 @@ namespace toob {
 
 		static constexpr  size_t MAX_FFT_SIZE = 8192;
 
-		void OnSvgPathReady(const std::string &svgPath, const std::string&svgHoldPath);
+		void OnSvgPathReady(const std::string &svgPath, const std::string&svgHoldPath, const std::vector<float> &values);
 		void WriteSpectrum();
+		void WriteValues();
 
 		double sampleRate;
 		std::string bundle_path;
@@ -262,6 +265,8 @@ namespace toob {
 				units__Frame = plugin->MapURI(LV2_UNITS__frame);
 				patchProperty__spectrumResponse = plugin->MapURI(TOOB_URI  "#spectrumResponse");
 				patchProperty__spectrumEnable = plugin->MapURI(TOOB_URI  "#spectrumEnable");
+				patchProperty__spectrumTextEnable = plugin->MapURI(TOOB_URI  "#spectrumTextEnable");
+				patchProperty__spectrumValues = plugin->MapURI(TOOB_URI  "#spectrumValues");
 			}
 			LV2_URID patch_accept;
 
@@ -280,6 +285,8 @@ namespace toob {
 			LV2_URID patch__value;
 			LV2_URID patchProperty__spectrumResponse;
 			LV2_URID patchProperty__spectrumEnable;
+			LV2_URID patchProperty__spectrumTextEnable;
+			LV2_URID patchProperty__spectrumValues;
 		};
 
 		Urids urids;
@@ -292,6 +299,8 @@ namespace toob {
 	private:
 		bool enabled = false;
 		int64_t enabledCount = 0;
+		bool valuesEnabled = false;      // a MOD GUI wants the trace as a list of numbers
+		void UpdateEnabled();
 
 
 	protected:

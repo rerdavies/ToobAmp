@@ -227,6 +227,13 @@ you prefer to gain stage to a different level, adjust the Trim and Output contro
         modgui:brand "TooB" ;
         modgui:label "Compressor" ;
         modgui:model "mod-pedal-toob-compressor" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "trimOut" ;
+        ],
+        [
+            lv2:symbol "compressorEnvelope" ;
+        ] ;
         modgui:port
         [
             lv2:index 0 ;

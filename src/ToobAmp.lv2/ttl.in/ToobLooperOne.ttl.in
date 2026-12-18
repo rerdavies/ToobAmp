@@ -662,6 +662,28 @@ When set to REC-DUB, the main loop will record exactly N bars of audio, and then
         modgui:brand "TooB" ;
         modgui:label "One-Looper" ;
         modgui:model "mod-pedal-toob-looper-one" ;
+        modgui:monitoredOutputs
+        [
+            lv2:symbol "record_led" ;
+        ],
+        [
+            lv2:symbol "play_led" ;
+        ],
+        [
+            lv2:symbol "position" ;
+        ],
+        [
+            lv2:symbol "loop_level" ;
+        ],
+        [
+            lv2:symbol "bar_led" ;
+        ],
+        [
+            lv2:symbol "beat_led" ;
+        ],
+        [
+            lv2:symbol "trigger_led" ;
+        ] ;
         modgui:port
         [
             lv2:index 0 ;
