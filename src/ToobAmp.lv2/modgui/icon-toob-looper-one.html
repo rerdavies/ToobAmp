@@ -1,0 +1,164 @@
+<div class="toob-looper-one">
+
+    <div class="toob-panel">
+
+        <!-- mod-ui drags the plugin by this element, and zooms into the plugin when it is clicked.
+             Both need the class mod-drag-handle; the controls sit above it. -->
+        <div mod-role="drag-handle" class="mod-drag-handle toob-drag-handle"></div>
+
+        <div class="toob-frame" style="left:12px; top:14px; width:116px; height:148px;"><span class="toob-frame-title">Control</span></div>
+        <div class="toob-frame" style="left:134px; top:14px; width:216px; height:148px;"><span class="toob-frame-title">Clock</span></div>
+        <div class="toob-frame" style="left:356px; top:14px; width:516px; height:148px;"><span class="toob-frame-title">Record Options</span></div>
+        <div class="toob-frame" style="left:12px; top:168px; width:116px; height:148px;"><span class="toob-frame-title">Output</span></div>
+
+        <div class="toob-cell" style="left:20px; top:42px;">
+            <span class="toob-label">&nbsp;</span>
+            <div class="toob-sw toob-btn" mod-role="input-control-port" mod-port-symbol="control" mod-widget="switch">
+                <svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="11" fill="none" stroke="#fff" stroke-width="5"/></svg>
+            </div>
+        </div>
+
+        <div class="toob-cell" style="left:142px; top:42px;">
+            <span class="toob-label">TEMPO</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="tempo"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="tempo"></div>
+        </div>
+
+        <div class="toob-cell" style="left:242px; top:42px;">
+            <span class="toob-label">TIMESIG</span>
+            <div class="toob-select" mod-role="input-control-port" mod-port-symbol="timesig" mod-widget="custom-select">
+                <div class="toob-select-value" mod-role="input-control-value" mod-port-symbol="timesig"></div>
+                <div class="mod-enumerated-list">
+                    <div mod-role="enumeration-option" mod-port-value="0">2/2</div>
+                    <div mod-role="enumeration-option" mod-port-value="1">3/4</div>
+                    <div mod-role="enumeration-option" mod-port-value="2">4/4</div>
+                    <div mod-role="enumeration-option" mod-port-value="3">5/4</div>
+                    <div mod-role="enumeration-option" mod-port-value="4">6/8</div>
+                    <div mod-role="enumeration-option" mod-port-value="5">7/4</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="toob-cell" style="left:364px; top:42px;">
+            <span class="toob-label">REC START</span>
+            <div class="toob-select" mod-role="input-control-port" mod-port-symbol="rec_count_in" mod-widget="custom-select">
+                <div class="toob-select-value" mod-role="input-control-value" mod-port-symbol="rec_count_in"></div>
+                <div class="mod-enumerated-list">
+                    <div mod-role="enumeration-option" mod-port-value="0">Immediate</div>
+                    <div mod-role="enumeration-option" mod-port-value="1">Count in</div>
+                    <div mod-role="enumeration-option" mod-port-value="2">Trigger</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="toob-cell" style="left:464px; top:42px;">
+            <span class="toob-label">TRIG LVL</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="trigger_level"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="trigger_level"></div>
+        </div>
+
+        <div class="toob-cell" style="left:564px; top:42px;">
+            <span class="toob-label">BARS</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="bars"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="bars"></div>
+        </div>
+
+        <div class="toob-cell" style="left:664px; top:42px;">
+            <span class="toob-label">DUB SYNC</span>
+            <div class="toob-sw" mod-role="input-control-port" mod-port-symbol="rec_sync_option" mod-widget="switch">
+                <i></i>
+            </div>
+        </div>
+
+        <div class="toob-cell" style="left:764px; top:42px;">
+            <span class="toob-label">ON REC END</span>
+            <div class="toob-select" mod-role="input-control-port" mod-port-symbol="loop_end_option" mod-widget="custom-select">
+                <div class="toob-select-value" mod-role="input-control-value" mod-port-symbol="loop_end_option"></div>
+                <div class="mod-enumerated-list">
+                    <div mod-role="enumeration-option" mod-port-value="1">REC-&gt;PLAY</div>
+                    <div mod-role="enumeration-option" mod-port-value="2">REC-&gt;DUB</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="toob-cell" style="left:20px; top:196px;">
+            <span class="toob-label">LEVEL</span>
+            <div class="toob-knob" mod-role="input-control-port" mod-port-symbol="level"
+                 mod-widget="film" mod-widget-rotation="270">
+                <svg viewBox="0 0 64 64" class="toob-knob-svg">
+                    <circle cx="32" cy="32" r="21" class="toob-knob-ring"/>
+                    <line x1="32" y1="32" x2="32" y2="4" class="toob-knob-slot"/>
+                    <line x1="32" y1="30" x2="32" y2="11" class="toob-knob-pointer"/>
+                </svg>
+            </div>
+            <div class="toob-value" mod-role="input-control-value" mod-port-symbol="level"></div>
+        </div>
+
+        <!-- on / off: mod-ui's own bypass control. Its light gets the class "on" while
+             the plugin is active and "off" while it is bypassed. -->
+        <div class="toob-switch" style="left:928px; top:14px;">
+            <span class="toob-label">ON/OFF</span>
+            <div class="toob-pill" mod-role="bypass" title="On / off">
+                <div class="toob-pill-light" mod-role="bypass-light"><i></i></div>
+            </div>
+        </div>
+
+        <!-- presets: mod-ui lists the plugin's presets in effect.presets. Picking one fires a
+             change event on the mod-role="presets" element whose value is the preset URI. -->
+        <div class="toob-preset-group">
+            <span class="toob-label">PRESET</span>
+            <div class="toob-preset" mod-role="presets">
+                <div class="toob-preset-name" toob-role="preset-name">Presets</div>
+                <div class="toob-preset-save" toob-role="preset-save" title="Save preset"></div>
+                <div class="toob-preset-list" toob-role="preset-list">
+                    {{#effect.presets}}
+                    <div class="toob-preset-item" mod-role="enumeration-option" mod-uri="{{uri}}" mod-path="{{path}}">{{label}}</div>
+                    {{/effect.presets}}
+                </div>
+            </div>
+        </div>
+
+        <!-- footer -->
+        <div class="toob-footer">
+            <div class="toob-logo"></div>
+            <span class="toob-credit">made by Robin Davies</span>
+        </div>
+
+    </div>
+
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>

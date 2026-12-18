@@ -1637,8 +1637,15 @@ add_executable(FFMpegTest
 # )
 
 
+# MOD GUIs (mod-ui / pi-Stomp). Copied into the built bundle as well as
+# installed, so that deploying the build directory's ToobAmp.lv2 to a MOD host
+# carries the HTML GUIs with it.
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/ToobAmp.lv2/modgui
+     DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2)
+
 # Copy all assets to resources file
 install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/ DESTINATION /usr/lib/lv2/ToobAmp.lv2)
+install(DIRECTORY ${CMAKE_SOURCE_DIR}/src/ToobAmp.lv2/modgui/ DESTINATION /usr/lib/lv2/ToobAmp.lv2/modgui)
 install(DIRECTORY ${CMAKE_SOURCE_DIR}/src/ToobAmp.lv2/ttl/ DESTINATION /usr/lib/lv2/ToobAmp.lv2)
 install(DIRECTORY ${CMAKE_SOURCE_DIR}/impulseFiles/reverb/ DESTINATION /usr/lib/lv2/ToobAmp.lv2/impulseFiles/reverb)
 install(DIRECTORY ${CMAKE_SOURCE_DIR}/impulseFiles/CabIR/ DESTINATION /usr/lib/lv2/ToobAmp.lv2/impulseFiles/CabIR)
