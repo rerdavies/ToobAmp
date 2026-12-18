@@ -1270,6 +1270,7 @@ void NeuralAmpModeler::RequestLoad(const char *fileName, float modelWeight)
             return;
         }
         modelLoadOutstanding = true;
+        modelRequestPending = false;
         NamLoadMessage loadMessage(fileName,modelWeight);
 
         schedule->schedule_work(
