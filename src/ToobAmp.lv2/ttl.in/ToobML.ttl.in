@@ -33,7 +33,7 @@
 toobml:modelFile
         a lv2:Parameter;
         rdfs:label "Model";
-	mod:fileTypes "json,mlmodels";
+	mod:fileTypes "aidadspmodel";
         rdfs:range atom:Path.
 
 toobml:filterGroup

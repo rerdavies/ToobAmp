@@ -590,9 +590,11 @@ void ToobML::OnPatchGet(LV2_URID propertyUrid)
 void ToobML::AsyncLoadComplete(const std::string &path, ToobMlModel *pNewModel)
 {
     asyncState = AsyncState::Loaded;
-    if (pNewModel == nullptr && !path.empty()) // failed. do nothing.
+    if (pNewModel == nullptr && !path.empty()) // failed. keep the current model.
     {
         asyncState = AsyncState::Idle;
+        // the output was faded out when the load was requested: fade it back in, or the plugin stays silent.
+        masterDezipper.To(this->master, MODEL_FADE_RATE);
         return;
     }
     this->currentModel = path;
