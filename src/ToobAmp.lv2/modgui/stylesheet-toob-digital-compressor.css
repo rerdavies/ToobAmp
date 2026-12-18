@@ -4,8 +4,8 @@
 
 .toob-digital-compressor {
     position: relative;
-    width: 700px;
-    height: 492px;
+    width: 758px;
+    height: 488px;
     font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
     color: #e8e8e8;
     -webkit-user-select: none;
@@ -15,8 +15,8 @@
 .toob-digital-compressor .toob-panel {
     position: absolute;
     left: 0; top: 0;
-    width: 700px;
-    height: 492px;
+    width: 758px;
+    height: 488px;
     background: #1c1c1c;
     border: 2px solid #5a5a5a;
     border-radius: 14px;
@@ -364,8 +364,8 @@
 
 .toob-digital-compressor .toob-preset-group {
     position: absolute;
-    left: 98px;
-    top: 14px;
+    left: 570px;
+    top: 28px;
     width: 136px;
     text-align: center;
     z-index: 100;
@@ -516,11 +516,11 @@
 /* ---------------- audio jacks ---------------- */
 
 .toob-digital-compressor .mod-pedal-input {
-    top: 220px !important;
+    top: 218px !important;
 }
 
 .toob-digital-compressor .mod-pedal-output {
-    top: 220px !important;
+    top: 218px !important;
 }
 
 /* ---------------- dragging ---------------- */

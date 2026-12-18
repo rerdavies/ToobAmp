@@ -262,9 +262,10 @@ PLOT_KINDS = {
     "toob-tone-stack": "tonestack",
     "toob-graphiceq": "geq",
     "toob-digital-compressor": "compressor",
+    "toob-compressor": "otacomp",
 }
 # plots whose handles can be dragged to set control ports
-LIVE_PLOTS = {"geq", "compressor"}
+LIVE_PLOTS = {"geq", "compressor", "otacomp"}
 TITLE_OVERRIDE = {   # (plugin file prefix, group symbol) -> title shown ("" hides it)
     ("ToobParametricEq", "lfGroup"): "Lo Shelf",
     ("ToobParametricEq", "hfGroup"): "Hi Shelf",
@@ -318,6 +319,8 @@ def layout(p):
         plot = dict(kind="response", draw="geq", span=8, group=None, x_left=20, x_right=20000, y_top=15, y_bottom=-15)
     elif kind == "compressor":
         plot = dict(kind="response", draw="compressor", span=6, group=None, x_left=-60, x_right=0, y_top=0, y_bottom=-60)
+    elif kind == "otacomp":
+        plot = dict(kind="response", draw="otacomp", span=6, group=None, x_left=-60, x_right=0, y_top=0, y_bottom=-60)
     elif kind == "shape":
         plot = dict(kind="response", draw="shape", span=2, group=None, x_left=-1, x_right=1, y_top=1, y_bottom=-1)
     elif kind and p.get("plot"):
@@ -465,7 +468,8 @@ def layout(p):
 
 
 STRIP = 52                         # the ON/OFF + PRESET strip above a wide window
-WIDE_TOP = {"toob-graphiceq": 230, "toob-digital-compressor": 230}
+WIDE_TOP = {"toob-graphiceq": 230}
+SQUARE = 400                       # the Digital Compressor window: a square, knobs in two rows of three beside it
 
 
 def custom_layout(tail, L):
@@ -504,6 +508,21 @@ def custom_layout(tail, L):
         L["sw_xy"] = (PAD + 6, TOP)
         L["pg_xy"] = (PAD + 6 + 56 + 24, TOP)
         L["right_x"] = PAD + 6 - (RIGHT_W - 56) // 2
+    if tail in ("toob-digital-compressor", "toob-compressor") and plot:
+        knobs = [pc for pc in placed if pc["cell"] is not plot]
+        x0 = 2 * PAD + SQUARE + 10
+        plot["h"], plot["pxw"], plot["span"] = SQUARE, SQUARE, (SQUARE + 16) / CELL
+        for pc in placed:
+            if pc["cell"] is plot:
+                pc["left"], pc["top"], pc["span"] = 2 * PAD, 2 * PAD, plot["span"]
+        for i, pc in enumerate(knobs):
+            pc["left"], pc["top"] = x0 + (i % 3) * CELL - 2, 125 + (i // 3) * (ROW_H + 63)
+        L["sw_xy"] = (x0 + 24, 28)
+        L["pg_xy"] = (x0 + 136, 28)
+        L["right_x"] = x0 + 136
+        L["frames"] = []
+        L["width"] = x0 + 3 * CELL + 2 * PAD
+        L["height"] = 2 * PAD + SQUARE + 28 + FOOTER - 12
     if tail in ("toob-tuner", "toob-spectrum") and plot:     # the window above one row of controls
         knobs = [pc for pc in placed if pc["cell"] is not plot]
         ph = 2 * (ROW_H - 14)
@@ -1450,10 +1469,12 @@ def script(p, L):
         needs_eq = plot["draw"] in ("peq", "3band", "tone", "cab")
         if needs_eq:
             parts.append(rd("plot_eq.js"))
+        if plot["draw"] in ("compressor", "otacomp"):
+            parts.append(rd("kind_comp_draw.js"))
         parts.append(rd({"peq": "kind_peq.js", "3band": "kind_3band.js", "tone": "kind_tone.js",
                          "lfo": "kind_tremolo.js", "tuner": "kind_tuner.js", "cab": "kind_cab.js",
                          "shape": "kind_shape.js", "spectrum": "kind_spectrum.js", "tonestack": "kind_tonestack.js",
-                         "geq": "kind_geq.js", "compressor": "kind_compressor.js"}[plot["draw"]]).replace("@@TUBE@@", open(os.path.join(HERE, "data", "tube_curve.json")).read().strip() if plot["draw"] == "shape" else ""))
+                         "geq": "kind_geq.js", "compressor": "kind_compressor.js", "otacomp": "kind_otacomp.js"}[plot["draw"]]).replace("@@TUBE@@", open(os.path.join(HERE, "data", "tube_curve.json")).read().strip() if plot["draw"] == "shape" else ""))
         parts.append("\n")
     if L["files"]:
         browser = slice_between(ml, "    // Folder browsing over MOD's flat file list", "    // Presets. mod-ui puts")

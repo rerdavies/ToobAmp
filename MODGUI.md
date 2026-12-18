@@ -132,3 +132,4 @@ only runs once the original GUI switches it on. `src/SpectrumAnalyzer.cpp` there
 Float vector: 200 plot heights of the trace, then 200 of the hold line). With the switch off the
 plugin behaves as before, so the PiPedal display is unaffected. Saving a pedalboard stores the switch,
 so the first time the GUI turns it on mod-ui shows the pedalboard as modified.
+- Digital and OTA Compressor: a square 400 px window left, ON/OFF + PRESET top right, knobs in two rows of three. Digital: hard-knee curve, reticule = threshold, dot = ratio. OTA (MXR Dyna Comp model, no threshold or ratio): steady 1 kHz output level against input level from the `DynaCompDSP.hpp` envelope equations; the reticule at -45 dB in sets Sensitivity, Release changes how far the envelope pulls the gain down. Shared drawing in `kind_comp_draw.js`.
