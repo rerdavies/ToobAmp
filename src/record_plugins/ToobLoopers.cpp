@@ -38,7 +38,6 @@ static constexpr float TRIGGER_LEAD_TIME = 0.001f;
 static constexpr float TRIGGER_FADE_IN_TIME = 0.001f;
 
 
-static REGISTRATION_DECLARATION PluginRegistration<ToobLooperFour> registration(ToobLooperFour::URI);
 
 constexpr char PREFERRED_PATH_SEPARATOR = std::filesystem::path::preferred_separator;
 
