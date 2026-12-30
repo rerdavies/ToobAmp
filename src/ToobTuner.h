@@ -178,10 +178,10 @@ namespace toob
 				{
 					if (historicalValue == 0 || currentValue == 0) return false;
 
-					double midi0 = std::fmod(LsNumerics::FrequencyToMidiNote(currentValue,440), 12.0);
-					double midi1 = std::fmod(LsNumerics::FrequencyToMidiNote(currentValue,440) ,12.0);
-
-					return std::abs(midi0-midi1) < 0.5;
+					double midi0 = LsNumerics::FrequencyToMidiNote(currentValue,440);
+					double midi1 = LsNumerics::FrequencyToMidiNote(historicalValue,440);
+					// Compare pitch classes across the B/C boundary as well.
+					return std::abs(std::remainder(midi0 - midi1, 12.0)) < 0.5;
 
 
 				}
