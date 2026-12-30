@@ -164,6 +164,14 @@ static void TestHold(TestLv2Host<PluginInfo> &lv2Host)
     float attackLevel = Db2Af(lv2Host.GetControl("threshold"),-96);
     float releaseLevel = Db2Af(lv2Host.GetControl("hysteresis"),-96)*attackLevel*0.5f;
 
+    // Negative peaks must refresh hold just like positive peaks.
+    for (size_t i = 0; i <= holdSamples; ++i)
+    {
+        in[i] = -attackLevel;
+    }
+    lv2Host.Run((int)holdSamples + 1);
+    assert(out[holdSamples] == -attackLevel);
+    assert(lv2Host.GetControl("gate_level") == 0.0f);
 
     for (size_t i = 0; i < holdSamples+1; ++i)
     {

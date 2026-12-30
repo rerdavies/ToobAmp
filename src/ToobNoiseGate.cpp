@@ -102,7 +102,7 @@ void ToobNoiseGate::Mix(uint32_t n_samples)
                 out[ix] = v;
                 ++ix;
                 samplesRemaining--;                
-                if (v >= hysteresisValue)
+                if (std::abs(v) >= hysteresisValue)
                 {
                     this->samplesRemaining = this->holdSamples; // reset hold time.
                 }
