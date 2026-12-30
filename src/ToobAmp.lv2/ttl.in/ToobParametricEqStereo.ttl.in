@@ -116,7 +116,7 @@ TooB Parametric EQ provides a flexible 4-band parametric studio EQ that is up th
                 lv2:name "Lo Cut";
                 pg:group toob-parametric-eq-stereo:filterGroup;
 
-                lv2:default 0.0 ;
+                lv2:default 20.0 ;
                 lv2:minimum 20.0 ;
                 lv2:maximum 350.0 ;
                 lv2:portProperty epp:logarithmic;
