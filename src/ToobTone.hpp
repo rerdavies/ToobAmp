@@ -112,7 +112,6 @@ private:
 
     void UpdateFilter();
     ShelvingFilter shelvingFilter;
-    ShelvingFilter shelvingFilterR;
     float filterGain = 1.0;
     float filterGainDb = 0;
 

@@ -71,10 +71,6 @@ void ToobTone::UpdateFilter()
         this->filterGainDb = db * (FC_HIGH_GAIN_ADJUSTMENT_DB / 20.0);
         this->filterGain = Db2AF(filterGainDb, -120);
     }
-    if (isStereo)
-    {
-        shelvingFilterR.CopyFilterValues(shelvingFilter);
-    }
     responseChanged = true;
 }
 
@@ -113,7 +109,7 @@ void ToobTone::Run(uint32_t n_samples)
         {
             float gain = filterGain * gainDezipper.Tick();
             out[i] = shelvingFilter.Tick(in[i]) * gain;
-            outR[i] = shelvingFilter.Tick(inR[i]) * gain;
+            outR[i] = shelvingFilter.TickR(inR[i]) * gain;
         }
     }
     else
