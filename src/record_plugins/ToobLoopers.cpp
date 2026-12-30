@@ -1294,7 +1294,7 @@ void ToobLooperEngine::Loop::process(
                 outL[index] += playLevel * vLeft;
                 outR[index] += playLevel * vRight;
                 float left = inL[index];
-                float right = inL[index];
+                float right = inR[index];
                 vLeft += recordLevel * left;
                 vRight += recordLevel * right;
 
