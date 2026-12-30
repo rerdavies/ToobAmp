@@ -508,7 +508,7 @@ configure_file(ToobAmp.lv2/ttl.in/ToobTremoloMono.ttl.in ${CMAKE_CURRENT_BINARY_
 add_custom_command(
     OUTPUT ToobTremoloMonoInfo.hpp # Treated as relative to CMAKE_CURRENT_BINARY_DIR
     COMMAND generate_lv2c_plugin_info
-    http://two-play.com/plugins/toob-tremolo
+    http://two-play.com/plugins/toob-tremolo-mono
     --ttl ${CMAKE_CURRENT_BINARY_DIR}/ToobAmp.lv2/
     --out ${CMAKE_CURRENT_BINARY_DIR}/ToobTremoloMonoInfo.hpp
     --class ToobTremoloMonoInfo

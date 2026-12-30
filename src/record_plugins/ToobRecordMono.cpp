@@ -35,7 +35,6 @@
 
 using namespace toob;
 
-static REGISTRATION_DECLARATION PluginRegistration<ToobRecordMono> registration(ToobRecordMono::URI);
 
 constexpr char PREFERRED_PATH_SEPARATOR = std::filesystem::path::preferred_separator;
 
