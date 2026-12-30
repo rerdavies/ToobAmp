@@ -25,7 +25,6 @@
 using namespace toob;
 
 const float MAX_DELAY_MS = 4000;
-const float NOMINAL_DELAY_MS = 1600;
 
 ToobDelay::ToobDelay(
     double rate,
@@ -84,11 +83,6 @@ inline void ToobDelay::updateControls()
         if (delayValue == 0)
             delayValue = 1;
 
-        size_t len = delayValue + 2;
-        if (len > delayLine.size())
-        {
-            delayLine.resize(len);
-        }
     }
     if (lastLevel != *level)
     {
@@ -120,7 +114,8 @@ inline void ToobDelay::updateControls()
 }
 void ToobDelay::Activate()
 {
-    delayLine.resize(uint32_t(NOMINAL_DELAY_MS*rate/1000)+2);
+    // Automation must not allocate or change the ring layout during Run.
+    delayLine.resize(uint32_t(MAX_DELAY_MS*rate/1000)+2);
     lastDelay =lastLevel = lastFeedback = -1E30; // force updates
     updateControls();
     clear();
