@@ -876,6 +876,8 @@ static void LegacyNormalizeConvolution(AudioData &data)
     size_t size = data.getSize();
 
     double maxValue = CalculateLegacyResponse(data);
+    if (maxValue == 0)
+        return;
 
     float scale = (float)(1 / maxValue);
     for (size_t c = 0; c < data.getChannelCount(); ++c)
@@ -923,6 +925,8 @@ static void NormalizeConvolution(AudioData &data)
     size_t size = data.getSize();
 
     double maxValue = CalculateResponse(data);
+    if (maxValue == 0)
+        return;
 
     float scale = (float)(1 / maxValue);
     for (size_t c = 0; c < data.getChannelCount(); ++c)
